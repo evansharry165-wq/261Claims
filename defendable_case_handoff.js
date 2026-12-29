@@ -337,7 +337,7 @@ var DefendAbleCaseHandoff = (function () {
     var dtype = String(m.disruptionType || '').toLowerCase();
     var basisMap = {
       weather: 'Adverse meteorological conditions incompatible with the safe operation of the flight are within the Recital 14 examples of extraordinary circumstances (Wallentin-Hermann C-549/07). This is capable of engaging the Article 5(3) defence.',
-      atfm: 'Air traffic management restrictions imposed by Eurocontrol or a national ATC provider are third-party decisions beyond the carrier\'s control (Moens v Ryanair C-159/18; Recital 15).',
+      atfm: 'Air traffic management restrictions imposed by Eurocontrol or a national ATC provider are deemed extraordinary under Recital 15, and the court does not look behind the decision at its cause (Blanche v EasyJet [2019] EWCA Civ 69). That is the UK position. Under EU law the airline must also prove that the event behind the decision was extraordinary (C-108/26 RX, 8 October 2026).',
       'third-party-ia': 'Industrial action by third parties — ATC, ANSP, airport authority, ground handlers — is generally extraordinary. Reasonable measures must show alternative providers were sought (Touristic Aviation Services C-405/23).',
       'own-ia': 'Own-staff industrial action is NOT extraordinary (Airhelp v SAS C-28/20; Krüsemann C-195/17). Compensation is payable.',
       birdstrike: 'A bird strike is extraordinary regardless of whether damage results (Pešková v Travel Service C-315/15). Every post-strike delay node must nonetheless be shown to be reasonable.',

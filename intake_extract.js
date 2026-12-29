@@ -38,7 +38,7 @@ var INTAKE_KNOWN_PROFILES = {
     },
     points: [
       { n: 1, claim: 'Cancellation — insufficient notice (Art 5)', evidenceStatus: 'red', evidenceDoc: 'LOC alleges cancellation with less than 14 days notice. Awaiting Operational delay records system cancellation record and notice timeline.' },
-      { n: 2, claim: 'Compensation under UK261 — £350', evidenceStatus: 'red', evidenceDoc: 'Cat B route. ATC disruption probable cause — Eurocontrol CRCO reference required before classification.' },
+      { n: 2, claim: 'Compensation under UK261 — £350', evidenceStatus: 'red', evidenceDoc: 'Cat B route. ATC disruption probable cause — Eurocontrol CRCO reference required before classification. Amount check: LGW to BCN is about 1,109 km, so the UK261 band is £220, not the £350 claimed.' },
       { n: 3, claim: 'Re-routing costs — £180', evidenceStatus: 'red', evidenceDoc: 'Claimant self-rerouted. Verify carrier offered rerouting under Art 8 — duty of care if not provided.' }
     ],
     gaps: ['Cancellation notice date', 'Re-routing offer confirmation'],

@@ -40,7 +40,7 @@ var DefendAblePromptBanks = (function () {
         'regulation', 'eurocontrol', 'nmoc', 'airspace', 'network manager', 'gdp'
       ],
       detail: 'ATM management decision beyond carrier control — EC candidate if evidenced.',
-      auth: 'Moens C-159/18 · T-134/25',
+      auth: 'Recital 15 · Blanche [2019] EWCA Civ 69 (UK) · C-108/26 RX (EU) · T-656/24',
       evidence: ['Eurocontrol NMOC log', 'CTOT assignment', 'Delay codes 81–89', 'OCC log'],
       suggestions: ['slot restriction', 'cascading delay', 'capacity regulation', 'staffing regulation']
     },

@@ -38,7 +38,7 @@ var DefendAbleDocTemplates = (function () {
   /* ── classification-specific defence basis ── */
   var DEFENCE_BASIS = {
     weather: 'The disruption was caused by adverse meteorological conditions incompatible with the safe operation of the flight. Such conditions are expressly contemplated by Recital 14 of the Regulation and are, by their nature and origin, not inherent in the normal exercise of an air carrier’s activity and beyond its actual control.',
-    atfm: 'The disruption resulted from an air traffic management decision imposing flow restrictions on the flight concerned. Recital 15 of the Regulation expressly contemplates such circumstances, and the Court of Justice confirmed in Moens (C-159/18) that events of this character are outside the operating carrier’s control.',
+    atfm: 'The disruption resulted from an air traffic management decision imposing flow restrictions on the flight concerned. Recital 15 of the Regulation expressly contemplates such circumstances, and the Court of Appeal confirmed in Blanche v EasyJet [2019] EWCA Civ 69 that such a decision is to be treated as extraordinary without examining the reasons behind it.',
     atc: 'The disruption resulted from an air traffic control restriction beyond the operating carrier’s control, as expressly contemplated by Recital 15 of the Regulation.',
     'third-party-ia': 'The disruption was caused by industrial action affecting a third-party service provider whose workforce the operating carrier neither employs nor controls. Such action is not inherent in the carrier’s activity and is beyond its actual control.',
     birdstrike: 'The disruption followed a collision between the aircraft and wildlife, requiring mandatory safety inspection. The Court of Justice held in Pešková (C-315/15) that a bird strike is an extraordinary circumstance, being neither inherent in the carrier’s normal activity nor within its control.',
@@ -126,7 +126,9 @@ var DefendAbleDocTemplates = (function () {
     var S = statute((pack.factsSection || {}).jurisdiction);
     var d = pack.decideSection || {};
     var auth = normaliseAuthorities(d.authorities);
-    var basis = DEFENCE_BASIS[(pack.meta || {}).disruptionType] ||
+    var atfmEu = (pack.meta || {}).disruptionType === 'atfm' && !S.isUK;
+    var basis = (atfmEu && 'The disruption resulted from an air traffic management decision imposing flow restrictions on the flight concerned. That decision was taken because of [STATE THE EVENT AND ATTACH PROOF], which was extraordinary in nature and beyond the operating carrier’s actual control (Court of Justice, C-108/26 RX, 8 October 2026).') ||
+      DEFENCE_BASIS[(pack.meta || {}).disruptionType] ||
       'The disruption was caused by an event which, by its nature and origin, was not inherent in the normal exercise of the operating carrier’s activity and was beyond its actual control.';
 
     var facts = factsRecital(pack);
