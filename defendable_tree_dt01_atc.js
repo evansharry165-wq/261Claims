@@ -11,7 +11,7 @@ var DefendAbleTreeDT01 = (function () {
       name: 'ATFM / CTOT restriction',
       question: 'Was a Eurocontrol CTOT (or equivalent ATFM slot / flow restriction) assigned to this flight?',
       authority: 'Pešková — third-party flow control is per se extraordinary',
-      requiredLibKeys: ['eurocontrol', 'tops'],
+      requiredLibKeys: ['eurocontrol', 'ops_log'],
       conclusionIds: ['DT1_CTOT_CONFIRMED', 'U7_EC_ESTABLISHED'],
       yesMeans: 'EC confirmed at root — both Wallentin-Hermann limbs satisfied for ATC flow control.',
       noNext: 'DT1-G2'
@@ -21,7 +21,7 @@ var DefendAbleTreeDT01 = (function () {
       name: 'Third-party imposition (Moens)',
       question: 'Was the restriction third-party imposed (network / ANSP), not a carrier-requested slot?',
       authority: 'Moens C-159/18 — carrier-requested restriction is not EC',
-      requiredLibKeys: ['eurocontrol', 'tops', 'notam'],
+      requiredLibKeys: ['eurocontrol', 'ops_log', 'notam'],
       conclusionIds: ['DT1_ATC_CAUSE'],
       yesMeans: 'Third-party ATFM — Moens EC candidate.',
       noMeans: 'Carrier-requested restriction — EC fails on Moens.',
@@ -43,7 +43,7 @@ var DefendAbleTreeDT01 = (function () {
       name: 'Delay attributable to restriction',
       question: 'Is the passenger delay attributable to the restriction (delay codes 81–89 / OCC log / ATC narrative)?',
       authority: 'But-for test — van der Lans intervening ordinary event breaks chain',
-      requiredLibKeys: ['tops', 'disco', 'aims'],
+      requiredLibKeys: ['ops_log', 'disruption_log', 'crew_log'],
       conclusionIds: ['DT1_ATC_CAUSE'],
       yesMeans: 'Causal chain from ATC to delay holds.',
       noMeans: 'Intervening cause — multi-tree or chain break analysis required.',
@@ -54,7 +54,7 @@ var DefendAbleTreeDT01 = (function () {
       name: 'Reasonable measures',
       question: 'Were an earlier slot, aircraft swap, or re-route sought and documented?',
       authority: 'Wallentin-Hermann para 40 — mandatory even after EC confirmed',
-      requiredLibKeys: ['dpm', 'tops', 'disco'],
+      requiredLibKeys: ['duty_log', 'ops_log', 'disruption_log'],
       secondaryLibKeys: ['internal_email', 'ops_review'],
       conclusionIds: ['U8_RM_SLOT_RECOVERY'],
       yesMeans: 'Reasonable measures defence supported.',
@@ -156,7 +156,7 @@ var DefendAbleTreeDT01 = (function () {
     var em = ctx.evidenceManager;
     var gate = GATES[0];
     var ctotInIcc = /\bctot\b|\batfm\b|\beurocontrol\b|\bnetwork.wide\b|\ball carriers\b|\batc restriction|\batc delay|\bflow\b/i.test(t);
-    var ctotEvidence = hasCollected(em, 'eurocontrol') || hasFinding(em, 'eurocontrol', 'TOPS_CTOT_CONFIRMED');
+    var ctotEvidence = hasCollected(em, 'eurocontrol') || hasFinding(em, 'eurocontrol', 'OPSREC_CTOT_CONFIRMED');
     var answer = (ctotInIcc || ctotEvidence) ? 'yes' : 'unknown';
     var gaps = gateEvidenceGaps(em, gate.requiredLibKeys);
     var confidence = answer === 'yes' ? (gaps.length ? 'amber' : 'green') : 'amber';
@@ -224,7 +224,7 @@ var DefendAbleTreeDT01 = (function () {
       intervening = true;
     }
     var attributable = /\batc\b|\batfm\b|\bctot\b|\bdelay code|\b81|\b89|\bflow\b|\brestriction/i.test(t);
-    var fdpElevated = hasFinding(em, 'aims', 'AIMS_FDP_ELEVATED_BEFORE_DISRUPTION');
+    var fdpElevated = hasFinding(em, 'crew_log', 'CREWREC_FDP_ELEVATED_BEFORE_DISRUPTION');
     var answer;
     if (intervening || fdpElevated) answer = 'no';
     else if (attributable) answer = 'yes';
@@ -251,7 +251,7 @@ var DefendAbleTreeDT01 = (function () {
     var gaps = gateEvidenceGaps(em, req);
     var answer = noStandby ? 'unknown' : 'unknown';
     // Fresh case: RM almost always UNKNOWN until duty-manager notes / ops records collected
-    if (hasCollected(em, 'dpm') || hasCollected(em, 'disco') || hasCollected(em, 'ops_review')) {
+    if (hasCollected(em, 'duty_log') || hasCollected(em, 'disruption_log') || hasCollected(em, 'ops_review')) {
       answer = noStandby ? 'no' : 'yes';
     }
     var confidence = answer === 'unknown' ? 'amber' : confidenceFromGaps(gaps, answer);

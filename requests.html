@@ -123,7 +123,7 @@ function markRequestComplete(id){
   var req=typeof completeEvidenceRequest==='function'?completeEvidenceRequest(id):null;
   if(req&&typeof EvidenceFiling!=='undefined'){
     EvidenceFiling.uploadFile({
-      categoryId:'dpm',
+      categoryId:'duty_log',
       date:'2026-03-24',
       filename:'HC1184_DailyOpsReview_24MAR24.pdf',
       flights:['HC 1184'],
@@ -135,7 +135,7 @@ function markRequestComplete(id){
       notes:'Daily Operations Review uploaded on request completion'
     });
     EvidenceFiling.uploadFile({
-      categoryId:'max_ops',
+      categoryId:'pax_log',
       date:'2026-03-14',
       filename:'HC1184_Valencia_GroundHandling_14Mar2026.pdf',
       flights:['HC 1184'],
@@ -150,12 +150,12 @@ function markRequestComplete(id){
       if(evState){
         evState.uploads=evState.uploads||{};
         evState.uploads.ops_review='HC1184_DailyOpsReview_24MAR24.pdf';
-        evState.uploads.max_ops='HC1184_Valencia_GroundHandling_14Mar2026.pdf';
-        evState.uploads.dpm='HC1184_DailyOpsReview_24MAR24.pdf';
+        evState.uploads.pax_log='HC1184_Valencia_GroundHandling_14Mar2026.pdf';
+        evState.uploads.duty_log='HC1184_DailyOpsReview_24MAR24.pdf';
         evState.pullState=evState.pullState||{};
         evState.pullState.ops_review='done';
-        evState.pullState.max_ops='done';
-        evState.pullState.dpm='done';
+        evState.pullState.pax_log='done';
+        evState.pullState.duty_log='done';
         evState.pullAllDone=true;
         evState.evidencePct=100;
         sessionStorage.setItem('dfa_evidence_DEF-2026-EW-0089',JSON.stringify(evState));

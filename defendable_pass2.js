@@ -5,23 +5,23 @@ var DefendAblePass2 = (function () {
     var text = ((ev.name || '') + ' ' + (ev.whatItProves || '') + ' ' + (ev.source || '')).toLowerCase();
     var findings = [];
     if (/ctot|atfm|eurocontrol|flow control/.test(text)) {
-      findings.push({ type: 'TOPS_CTOT_CONFIRMED', description: ev.whatItProves || 'CTOT/ATFM restriction confirmed' });
+      findings.push({ type: 'OPSREC_CTOT_CONFIRMED', description: ev.whatItProves || 'CTOT/ATFM restriction confirmed' });
     }
     if (/delay code|81-89|codes 81/.test(text)) {
-      findings.push({ type: 'TOPS_DELAY_CODE_81_89', description: 'ATC delay codes 81-89 recorded' });
+      findings.push({ type: 'OPSREC_DELAY_CODE_81_89', description: 'ATC delay codes 81-89 recorded' });
     }
     if (/below minima|metar|thunderstorm|weather/.test(text)) {
       findings.push({ type: 'METAR_BELOW_ILS_MINIMA', description: ev.whatItProves || 'Destination weather below minima' });
     }
     if (/sigmet/.test(text)) findings.push({ type: 'SIGMET_IN_FORCE', description: 'SIGMET corroboration' });
     if (/fdp elevated|elevated before/.test(text)) {
-      findings.push({ type: 'AIMS_FDP_ELEVATED_BEFORE_DISRUPTION', description: 'FDP elevated before disruption' });
+      findings.push({ type: 'CREWREC_FDP_ELEVATED_BEFORE_DISRUPTION', description: 'FDP elevated before disruption' });
     }
     if (/no prior defect|no prior ad|inspection/.test(text)) {
-      findings.push({ type: 'AMOS_NO_PRIOR_DEFECT', description: 'No prior defect on component' });
+      findings.push({ type: 'MAINTREC_NO_PRIOR_DEFECT', description: 'No prior defect on component' });
     }
     if (/category a|mel category a/.test(text)) {
-      findings.push({ type: 'AMOS_MEL_CATEGORY_A', description: 'MEL Category A — no dispatch' });
+      findings.push({ type: 'MAINTREC_MEL_CATEGORY_A', description: 'MEL Category A — no dispatch' });
     }
     if (/police|external authority/.test(text)) {
       findings.push({ type: 'POLICE_EXTERNAL_AUTHORITY', description: 'External authority involvement' });
@@ -30,19 +30,19 @@ var DefendAblePass2 = (function () {
       findings.push({ type: 'FLIGHTSTATS_MULTI_CARRIER_IMPACT', description: 'Systemic multi-carrier impact' });
     }
     if (/positioning/.test(text)) {
-      findings.push({ type: 'TOPS_POSITIONING_FLIGHT', description: 'Positioning flight identified' });
+      findings.push({ type: 'OPSREC_POSITIONING_FLIGHT', description: 'Positioning flight identified' });
     }
     if (/prior sector|rotation|cascade/.test(text)) {
-      findings.push({ type: 'TOPS_PRIOR_SECTOR_DELAY', description: 'Prior sector delay in rotation' });
+      findings.push({ type: 'OPSREC_PRIOR_SECTOR_DELAY', description: 'Prior sector delay in rotation' });
     }
     if (/ond|overnight|next day/.test(text)) {
-      findings.push({ type: 'TOPS_OND', description: 'Overnight/next-day operation' });
+      findings.push({ type: 'OPSREC_OND', description: 'Overnight/next-day operation' });
     }
     if (/diversion/.test(text)) {
-      findings.push({ type: 'TOPS_DIVERSION', description: 'Diversion event' });
+      findings.push({ type: 'OPSREC_DIVERSION', description: 'Diversion event' });
     }
     if (/birdstrike|bird strike/.test(text)) {
-      findings.push({ type: 'AMOS_BIRDSTRIKE', description: 'Birdstrike event' });
+      findings.push({ type: 'MAINTREC_BIRDSTRIKE', description: 'Birdstrike event' });
     }
     if (!findings.length) {
       findings.push({ type: 'EVIDENCE_RECEIVED', description: ev.whatItProves || ev.name || 'Evidence collected' });
@@ -150,8 +150,8 @@ var DefendAblePass2 = (function () {
     }
     if (!required.length) {
       required.push({
-        evidenceType: 'TOPS Delay Record',
-        system: 'TOPS',
+        evidenceType: 'Operational delay record',
+        system: 'Ops records',
         whatItProves: 'Delay duration and cause',
         priority: 'CRITICAL',
         status: 'PENDING'
@@ -170,7 +170,7 @@ var DefendAblePass2 = (function () {
     enrichMatrixEvidencePack(pass2, iccText, scenario);
 
     scenario.collected.forEach(function (item) {
-      var meta = reg ? reg.getEvidenceMeta(item.id) : { name: item.id, system: 'TOPS' };
+      var meta = reg ? reg.getEvidenceMeta(item.id) : { name: item.id, system: 'Ops records' };
       upsertPackItem(pass2.evidencePack, {
         status: 'collected',
         name: meta.name,
@@ -203,12 +203,12 @@ var DefendAblePass2 = (function () {
 
     if (!pass2.dynamicEvidenceRequests) pass2.dynamicEvidenceRequests = [];
     if (scenario.collected.some(function (c) {
-      return (c.findings || []).some(function (f) { return f.type === 'TOPS_PRIOR_SECTOR_DELAY'; });
+      return (c.findings || []).some(function (f) { return f.type === 'OPSREC_PRIOR_SECTOR_DELAY'; });
     })) {
       pass2.dynamicEvidenceRequests.push({
-        trigger: 'Prior sector delay identified in TOPS',
-        evidenceRequested: 'TOPS Full Tail Line of Flying',
-        system: 'TOPS',
+        trigger: 'Prior sector delay identified in Ops records',
+        evidenceRequested: 'Ops records — Full Tail Line of Flying',
+        system: 'Ops records',
         chainEventRef: chain[0] ? chain[0].id : 'E1',
         priority: 'CRITICAL',
         legalReason: 'Full rotation required to establish cascade root cause'

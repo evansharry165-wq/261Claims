@@ -9,7 +9,7 @@ var DefendAbleEngine = (function () {
     { re: /\bcurfew\b|\bond\b|\bovernight delay\b|\bnext day\b/i, phrase: 'Airport curfew / overnight (OND)', tree: 'DT-1: ATC/ATFM — Curfew breach', triggers: [
       { system: 'Operational delay records system', document: 'Full delay timeline — scheduled vs actual next-day arrival', purpose: 'Sturgeon delay measurement for overnight recovery' },
       { system: 'Ground-handler-records', document: 'HOTAC & catering records', purpose: 'Art 9 duty of care compliance for overnight delay' },
-      { system: 'MAX-OPS', document: 'Art 8 rerouting/reimbursement offer records', purpose: 'Confirm passenger rights offer once delay exceeded 5 hours' }
+      { system: 'Passenger comms log', document: 'Art 8 rerouting/reimbursement offer records', purpose: 'Confirm passenger rights offer once delay exceeded 5 hours' }
     ]},
     { re: /\bthunderstorm|\bweather|\bdiversion|\bbelow minima|\bsigmet|\bmetar|\blvp\b|\bde-ic/i, phrase: 'Weather disruption', tree: 'DT-2: Weather — Destination', triggers: [
       { system: 'Ogimet-API', document: 'METAR/TAF/SIGMET — destination, origin & diversion airports', purpose: 'Objective weather below operating minima at arrival' },
@@ -82,7 +82,7 @@ var DefendAbleEngine = (function () {
     ]},
     { re: /\bcancel(l)?ed|\bdenied boarding|\bdowngrad|\bearly depart|\bschedule change/i, phrase: 'Claim type indicator', tree: 'Claim heads scan', triggers: [
       { system: 'Correspondence management system', document: 'Booking & notification records', purpose: 'Cancellation notice period, class booked, check-in status' },
-      { system: 'MAX-OPS', document: 'Art 8 offer & passenger communications', purpose: 'Rerouting/reimbursement compliance' }
+      { system: 'Passenger comms log', document: 'Art 8 offer & passenger communications', purpose: 'Rerouting/reimbursement compliance' }
     ]},
     { re: /\bown staff|\bcabin crew strike|\bpilot strike|\bground staff strike|\bcrew union|\bown crews?\s strike/i, phrase: 'Own-staff industrial action (NOT EC)', tree: 'DT-7: Krüsemann — Own Staff', triggers: [
       { system: 'Disruption data system', document: 'Disruption classification — own vs third party', purpose: 'Krüsemann (C-601/17): own staff strike is NOT EC' },
@@ -102,7 +102,7 @@ var DefendAbleEngine = (function () {
     'Disruption data system': 'silver.disruption_events',
     'Safety reporting system': 'gold.safety_reports',
     'Correspondence management system': 'gold.passenger_bookings',
-    'MAX-OPS': 'silver.passenger_comms',
+    'Passenger comms log': 'silver.passenger_comms',
     'EUROCONTROL-NM-API': 'bronze.eurocontrol_atfm',
     'Ogimet-API': 'bronze.meteorological',
     'NOTAM-feed': 'bronze.notam_live',
@@ -113,13 +113,13 @@ var DefendAbleEngine = (function () {
     'Airport-wildlife-authority': 'bronze.wildlife_strikes',
     'Met-Office': 'bronze.met_office',
     'SIGMET-feed': 'bronze.sigmet',
-    'DPM-Notes': 'silver.legal_correspondence'
+    'Duty manager notes': 'silver.legal_correspondence'
   };
 
   function decorateTriggers(triggers) {
     return (triggers || []).map(function (t) {
       var copy = Object.assign({}, t);
-      copy.databricks = DBK[t.system] || ('silver.' + String(t.system).toLowerCase().replace(/[^a-z0-9]+/g, '_'));
+      copy.warehouse_table = DBK[t.system] || ('silver.' + String(t.system).toLowerCase().replace(/[^a-z0-9]+/g, '_'));
       copy.pullStatus = 'queued';
       return copy;
     });
@@ -132,7 +132,7 @@ var DefendAbleEngine = (function () {
   var RM_CHECKS = [
     { key: 'standby_aircraft', label: 'Standby aircraft — available and considered?', systems: ['Operational delay records system', 'Crew scheduling system'], patterns: [/\bstandby a\/?c|\bspare aircraft|\breplacement aircraft|\btail swap/i] },
     { key: 'standby_crew', label: 'Standby crew — rostered and deployment attempted?', systems: ['Crew scheduling system'], patterns: [/\bstandby crew|\breserve crew|\bcrew swap/i] },
-    { key: 'rerouting', label: 'Rerouting / alternative airport considered?', systems: ['Operational delay records system', 'MAX-OPS'], patterns: [/\brerout|\bdiversion|\balternate airport|\bcoach transfer/i] },
+    { key: 'rerouting', label: 'Rerouting / alternative airport considered?', systems: ['Operational delay records system', 'Passenger comms log'], patterns: [/\brerout|\bdiversion|\balternate airport|\bcoach transfer/i] },
     { key: 'slot_recovery', label: 'Slot recovery / delay minimisation attempted?', systems: ['EUROCONTROL-NM-API', 'Operational delay records system'], patterns: [/\bctot|\bslot|\batfm|\bdelay code/i] }
   ];
 
@@ -147,13 +147,13 @@ var DefendAbleEngine = (function () {
       var positive = /\bnot possible|\bsame weather|\bmandatory|\bper se|\bno spare|\bcurfew/i.test(combined) && relevant;
       if (relevant) {
         if (negative && !/\bnot possible|\bsame weather|\bmandatory|\bcurfew/i.test(combined)) {
-          findings.push(chk.label.replace(' — available and considered?', '').replace(' — rostered and deployment attempted?', '') + ': verify in Databricks — may defeat EC.');
+          findings.push(chk.label.replace(' — available and considered?', '').replace(' — rostered and deployment attempted?', '') + ': verify in the data warehouse — may defeat EC.');
           status = 'red';
           statusLabel = 'CHECK REQUIRED';
         } else if (positive) {
           findings.push(chk.label.split(' —')[0] + ': documented as not possible (external constraint).');
         } else {
-          findings.push(chk.label.split(' —')[0] + ': confirm in Databricks.');
+          findings.push(chk.label.split(' —')[0] + ': confirm in the data warehouse.');
           if (status === 'green') { status = 'amber'; statusLabel = 'CONFIRM'; }
         }
       }
@@ -164,7 +164,7 @@ var DefendAbleEngine = (function () {
       findings.push('Standby resource may have existed but was not used — this can defeat the EC defence.');
     }
     if (!findings.length) {
-      findings.push('Pull standby aircraft/crew logs and recovery records from Databricks before confirming defence.');
+      findings.push('Pull standby aircraft/crew logs and recovery records from the data warehouse before confirming defence.');
       status = 'amber';
       statusLabel = 'CONFIRM';
     }
@@ -174,7 +174,7 @@ var DefendAbleEngine = (function () {
       status: status, statusLabel: statusLabel,
       conclusion: findings.join(' '),
       authority: 'Wallentin-Hermann (C-549/07)',
-      dataUsed: 'Crew scheduling system · Operational delay records system · MAX-OPS'
+      dataUsed: 'Crew scheduling system · Operational delay records system · Passenger comms log'
     };
   }
 
@@ -191,7 +191,7 @@ var DefendAbleEngine = (function () {
       var gaps = (result.evidencePack || []).filter(function (e) { return e.status === 'flagged'; }).map(function (e) { return e.name; });
       result.verdictConditional = gaps.length
         ? 'Subject to: ' + gaps.slice(0, 3).join('; ') + (gaps.length > 3 ? ' (+ ' + (gaps.length - 3) + ' more)' : '') + ' on file.'
-        : 'Subject to evidence pack completeness confirmed in Databricks.';
+        : 'Subject to evidence pack completeness confirmed in the data warehouse.';
     }
     if ((result.verdict === 'SETTLE' || result.verdict === 'CONCEDE') && !result.verdictConditional) {
       result.verdictConditional = 'EC defence not available or not sustainable on current evidence — see reasonable measures and authority nodes.';
@@ -199,7 +199,7 @@ var DefendAbleEngine = (function () {
     var pulls = [];
     (result.keywords || []).forEach(function (k) {
       (k.triggers || []).forEach(function (t) {
-        pulls.push({ system: t.system, table: t.databricks, document: t.document, status: 'queued' });
+        pulls.push({ system: t.system, table: t.warehouse_table, document: t.document, status: 'queued' });
       });
     });
     result.databricksPulls = pulls;
@@ -212,7 +212,7 @@ var DefendAbleEngine = (function () {
     { id: 'U-5', type: 'universal', question: 'Does delay at arrival exceed 3 hours (Sturgeon threshold)?', status: 'green', statusLabel: 'CONFIRMED', conclusion: 'Delay measured at arrival — doors open, passengers can disembark. Overnight/next-day operation: scheduled arrival to actual next-day arrival.', authority: 'Sturgeon v Condor (C-402/07); Folkerts v Air France (C-11/11)', dataUsed: 'Operational delay records system scheduled vs actual arrival times' },
     { id: 'U-7', type: 'universal', question: 'Extraordinary circumstances — Wallentin-Hermann two-limb test satisfied?', status: 'green', statusLabel: 'BOTH LIMBS MET', conclusion: 'Limb 1: circumstance not inherent in normal carrier activity. Limb 2: beyond carrier actual control. Both required — failure of either defeats defence.', authority: 'Wallentin-Hermann v Alitalia (C-549/07)', dataUsed: 'Disruption tree analysis + third-party evidence' },
     { id: 'U-8', type: 'universal', question: 'Did carrier take all reasonable measures to avoid/minimise delay?', status: 'amber', statusLabel: 'VERIFY', conclusion: 'Even with valid EC, carrier must demonstrate standby aircraft/crew considered, slot recovery attempted, rerouting evaluated. Failure here defeats defence entirely.', authority: 'Wallentin-Hermann; CJEU reasonable measures jurisprudence', dataUsed: 'Crew scheduling system standby log; Operational delay records system fleet state; recovery analysis' },
-    { id: 'U-9', type: 'universal', question: 'Art 8 — rerouting/reimbursement offered for 5+ hour delay?', status: 'amber', statusLabel: 'PULL RECORDS', conclusion: 'For delays expected to reach 5+ hours, carrier must offer reimbursement, earliest rerouting, or later-date rerouting. Flag if no evidenced offer.', authority: 'EC261 Art 8; UK261 equivalent', dataUsed: 'MAX-OPS passenger communication records' },
+    { id: 'U-9', type: 'universal', question: 'Art 8 — rerouting/reimbursement offered for 5+ hour delay?', status: 'amber', statusLabel: 'PULL RECORDS', conclusion: 'For delays expected to reach 5+ hours, carrier must offer reimbursement, earliest rerouting, or later-date rerouting. Flag if no evidenced offer.', authority: 'EC261 Art 8; UK261 equivalent', dataUsed: 'Passenger communication records' },
     { id: 'U-10', type: 'universal', question: 'Art 9 duty of care — meals, comms, hotel if overnight?', status: 'amber', statusLabel: 'ACTION REQUIRED', conclusion: 'Applies to ALL 2+ hour delays regardless of EC. Overnight = hotel mandatory. Pull ground handler catering and HOTAC records.', authority: 'EC261 Art 9', dataUsed: 'Ground-handler-records — catering & HOTAC' },
     { id: 'U-16', type: 'universal', question: 'Settle vs defend — litigation economics and evidence completeness?', status: 'info', statusLabel: 'STRATEGY', conclusion: 'Defend where EC clean and evidence complete. Settle where gaps or cost exceeds value. Document any concession rationale.', authority: 'Internal triage policy; CPR Part 36 for claims over £10,000', dataUsed: 'Evidence pack completeness + claim quantum' }
   ];
@@ -236,20 +236,20 @@ var DefendAbleEngine = (function () {
           { status: 'collected', name: 'Operational delay records system delay record — codes 81–89', source: 'Operational delay records system' },
           { status: 'collected', name: 'NOTAM — sector restrictions', source: 'NOTAM-feed' },
           { status: 'flagged', name: 'HOTAC & catering records (Art 9)', source: 'Ground-handler-records' },
-          { status: 'flagged', name: 'Art 8 rerouting offer records', source: 'MAX-OPS' }
+          { status: 'flagged', name: 'Art 8 rerouting offer records', source: 'Passenger comms log' }
         ],
         reasoningChain: [
-          { status: 'green', text: 'Reading ICC summary: third-party ATC flow control identified — queuing Databricks pulls from Eurocontrol ATFM, Operational delay records system, and NOTAM feeds.' },
+          { status: 'green', text: 'Reading ICC summary: third-party ATC flow control identified — queuing data warehouse pulls from Eurocontrol ATFM, Operational delay records system, and NOTAM feeds.' },
           { status: 'green', text: 'Wallentin-Hermann both limbs satisfied on ATC/ATFM — this is not inherent in normal carrier activity and is beyond our control.' },
           { status: 'amber', text: 'Reasonable measures: confirm no standby tail could have recovered the slot before curfew — Operational delay records system fleet state required even where EC is established.' },
           { status: 'amber', text: 'Overnight OND extends Sturgeon delay measurement; Art 9 hotel duty mandatory — HOTAC must be on file regardless of EC outcome.' }
         ],
         verdict: 'DEFEND',
-        verdictSub: 'Third-party ATC/ATFM restriction establishes extraordinary circumstances. Curfew-driven overnight is direct consequence. Do not issue Letter of Response until Art 9 HOTAC and Art 8 offer records confirmed in Databricks.',
+        verdictSub: 'Third-party ATC/ATFM restriction establishes extraordinary circumstances. Curfew-driven overnight is direct consequence. Do not issue Letter of Response until Art 9 HOTAC and Art 8 offer records confirmed in the data warehouse.',
         verdictConditional: 'Subject to: HOTAC & catering records; Art 8 rerouting offer records on file.',
         verdictFlags: [
           { type: 'action', text: 'Pull HOTAC and catering records for overnight delay — Art 9 compliance' },
-          { type: 'action', text: 'Confirm Art 8 rerouting/reimbursement offer documented in MAX-OPS' },
+          { type: 'action', text: 'Confirm Art 8 rerouting/reimbursement offer documented in Passenger comms log' },
           { type: 'note', text: 'Delay quantum: measure from scheduled arrival to actual next-day arrival (Sturgeon)' }
         ]
       }
@@ -396,7 +396,7 @@ var DefendAbleEngine = (function () {
           { status: 'collected', name: 'Crew scheduling system crew sickness & roster record', source: 'Crew scheduling system' },
           { status: 'collected', name: 'Operational delay records system cancellation record', source: 'Operational delay records system' },
           { status: 'flagged', name: 'Crew scheduling system standby crew availability log', source: 'Crew scheduling system' },
-          { status: 'collected', name: 'MAX-OPS rebooking communications', source: 'MAX-OPS' }
+          { status: 'collected', name: 'Passenger comms log rebooking communications', source: 'Passenger comms log' }
         ],
         reasoningChain: [
           { status: 'red', text: 'ICC summary describes crew sickness cancellation — Lipton [2024] UKSC 24 confirms this is NOT extraordinary circumstances.' },

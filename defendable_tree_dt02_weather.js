@@ -11,7 +11,7 @@ var DefendAbleTreeDT02 = (function () {
       name: 'METAR below minima',
       question: 'Was destination weather below operating minima at ETA (METAR/TAF corroboration)?',
       authority: 'METAR below ILS minima = EC — meteorological event beyond carrier control',
-      requiredLibKeys: ['ogimet', 'tops'],
+      requiredLibKeys: ['ogimet', 'ops_log'],
       conclusionIds: ['DT2_METAR_BELOW_MINIMA', 'U7_LIMB1_INHERENCY', 'U7_EC_ESTABLISHED'],
       yesMeans: 'Weather EC established at root — Limb 1 inherency satisfied.',
       noNext: 'DT2-G2'
@@ -21,7 +21,7 @@ var DefendAbleTreeDT02 = (function () {
       name: 'Weather disruption confirmed',
       question: 'Is there corroborating evidence of adverse weather at the destination (thunderstorm, below minima, SIGMET)?',
       authority: 'Ogimet METAR/TAF + Met Office hazard forecast',
-      requiredLibKeys: ['ogimet', 'met_office', 'tops'],
+      requiredLibKeys: ['ogimet', 'met_office', 'ops_log'],
       conclusionIds: ['DT2_METAR_BELOW_MINIMA'],
       yesMeans: 'Weather extraordinary circumstances candidate — pull Ogimet and Met Office immediately.',
       noMeans: 'Not a weather destination case — re-route to correct disruption tree.',
@@ -32,8 +32,8 @@ var DefendAbleTreeDT02 = (function () {
       name: 'Mandatory ATC diversion',
       question: 'Did ATC mandate diversion to alternate due to weather (not carrier discretion alone)?',
       authority: 'ATC mandatory diversion instruction — Limb 2 beyond carrier actual control',
-      requiredLibKeys: ['tops', 'flightradar', 'safetynet'],
-      secondaryLibKeys: ['hermes'],
+      requiredLibKeys: ['ops_log', 'flightradar', 'safety_log'],
+      secondaryLibKeys: ['acars_msgs'],
       conclusionIds: ['U7_LIMB2_CONTROL'],
       conditional: function (ctx) {
         return /\bdiversion\b|\balternate\b|\bvalencia\b|\bmandatory atc diversion\b/i.test(ctx.iccText || '');
@@ -44,7 +44,7 @@ var DefendAbleTreeDT02 = (function () {
       name: 'TAF foreseeability',
       question: 'Was destination weather foreseeable from TAF at departure (claimant foreseeability vulnerability)?',
       authority: 'Blanche — TAF conditions within forecast undermine foreseeability challenge',
-      requiredLibKeys: ['ogimet', 'met_office', 'connected'],
+      requiredLibKeys: ['ogimet', 'met_office', 'flight_portal'],
       conclusionIds: ['DT2_FORESEEABILITY_RISK'],
       conditional: function (ctx) {
         return /\btaf\b|\bforecast\b|\bat departure\b|\bforesee/i.test(ctx.iccText || '');
@@ -66,8 +66,8 @@ var DefendAbleTreeDT02 = (function () {
       name: 'Standby blocked by weather',
       question: 'Was standby aircraft or crew recovery blocked by the same weather event?',
       authority: 'Standby blocked by same EC event — secondary EC independently satisfies Wallentin-Hermann',
-      requiredLibKeys: ['aims', 'tops'],
-      secondaryLibKeys: ['internal_email', 'dpm'],
+      requiredLibKeys: ['crew_log', 'ops_log'],
+      secondaryLibKeys: ['internal_email', 'duty_log'],
       conclusionIds: ['U8_RM_CREW_RECOVERY'],
       conditional: function (ctx) {
         return /\bstandby\b|\bcould not position\b|\bno standby\b|\brecovery\b/i.test(ctx.iccText || '');
@@ -78,7 +78,7 @@ var DefendAbleTreeDT02 = (function () {
       name: 'Reasonable measures',
       question: 'Were alternate airport, passenger care, and recovery options documented and exhausted?',
       authority: 'Wallentin-Hermann para 40 — mandatory even after EC confirmed',
-      requiredLibKeys: ['dpm', 'tops', 'max_ops'],
+      requiredLibKeys: ['duty_log', 'ops_log', 'pax_log'],
       secondaryLibKeys: ['internal_email', 'ops_review'],
       conclusionIds: ['U8_RM_SLOT_RECOVERY'],
       yesMeans: 'Reasonable measures defence supported.',
@@ -197,8 +197,8 @@ var DefendAbleTreeDT02 = (function () {
     var t = ctx.iccText || '';
     var em = ctx.evidenceManager;
     var weatherHint = /\bweather\b|\bthunderstorms?\b|\bsigmet\b|\bmetar\b/i.test(t);
-    var topsCollected = hasCollected(em, 'tops');
-    var answer = (weatherHint || topsCollected) ? 'yes' : 'no';
+    var opsCollected = hasCollected(em, 'ops_log');
+    var answer = (weatherHint || opsCollected) ? 'yes' : 'no';
     var gaps = gateEvidenceGaps(em, gate.requiredLibKeys);
     var confidence = answer === 'no' ? 'red' : confidenceFromGaps(gaps, 'yes');
     return {
@@ -272,7 +272,7 @@ var DefendAbleTreeDT02 = (function () {
     var confidence = blocked ? confidenceFromGaps(gaps, 'yes') : 'green';
     return {
       gateId: 'DT2-G6', answer: blocked ? 'yes' : 'n/a', confidence: confidence,
-      reason: blocked ? 'Standby blocked by weather — verify AIMS and DPM.' : 'Standby issue not asserted.',
+      reason: blocked ? 'Standby blocked by weather — verify Crew records and Duty manager notes.' : 'Standby issue not asserted.',
       conclusion: blocked ? 'Same-weather standby block supports EC chain.' : null,
       gaps: gaps, skipTo: 'DT2-G7'
     };
@@ -289,7 +289,7 @@ var DefendAbleTreeDT02 = (function () {
     var confidence = noRecovery ? 'amber' : confidenceFromGaps(gaps, 'yes');
     return {
       gateId: 'DT2-G7', answer: answer, confidence: confidence,
-      reason: noRecovery ? 'ICC indicates recovery constrained — verify DPM and passenger care records.' : 'Recovery and care measures documented.',
+      reason: noRecovery ? 'ICC indicates recovery constrained — verify Duty manager notes and passenger care records.' : 'Recovery and care measures documented.',
       conclusion: answer === 'yes' ? gate.yesMeans : gate.noMeans,
       gaps: gaps, skipTo: 'EXIT'
     };

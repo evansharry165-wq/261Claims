@@ -2,32 +2,32 @@
 var DefendAbleConfidence = (function () {
 
   var EVIDENCE_CONCLUSION_LINKS = {
-    TOPS_CTOT_CONFIRMED: [
+    OPSREC_CTOT_CONFIRMED: [
       { conclusionId: 'U7_EC_ESTABLISHED', contribution: 'establishes' },
       { conclusionId: 'DT1_CTOT_CONFIRMED', contribution: 'establishes' }
     ],
-    TOPS_DELAY_CODE_81_89: [
+    OPSREC_DELAY_CODE_81_89: [
       { conclusionId: 'DT1_ATC_CAUSE', contribution: 'corroborates' }
     ],
     FLIGHTSTATS_MULTI_CARRIER_IMPACT: [
       { conclusionId: 'U7_LIMB1_INHERENCY', contribution: 'establishes' },
       { conclusionId: 'DT1_ATC_CAUSE', contribution: 'corroborates' }
     ],
-    AIMS_FDP_ELEVATED_BEFORE_DISRUPTION: [
+    CREWREC_FDP_ELEVATED_BEFORE_DISRUPTION: [
       { conclusionId: 'DT1_ATC_SOLE_CAUSE', contribution: 'undermines' },
       { conclusionId: 'DT6_FTL_ROOT_CAUSE_ANALYSIS', contribution: 'establishes' }
     ],
-    AIMS_FDP_WITHIN_LIMITS_AT_DISRUPTION: [
+    CREWREC_FDP_WITHIN_LIMITS_AT_DISRUPTION: [
       { conclusionId: 'DT6_FTL_CAUSED_BY_EC', contribution: 'establishes' }
     ],
-    AMOS_NO_PRIOR_DEFECT: [
+    MAINTREC_NO_PRIOR_DEFECT: [
       { conclusionId: 'DT14_HIDDEN_DEFECT_LIMB1', contribution: 'establishes' }
     ],
-    AMOS_PRIOR_DEFECT_SAME_COMPONENT: [
+    MAINTREC_PRIOR_DEFECT_SAME_COMPONENT: [
       { conclusionId: 'DT14_HIDDEN_DEFECT_LIMB1', contribution: 'undermines' },
       { conclusionId: 'DT5_VAN_DER_LANS_ORDINARY', contribution: 'establishes' }
     ],
-    AMOS_MEL_CATEGORY_A: [
+    MAINTREC_MEL_CATEGORY_A: [
       { conclusionId: 'U8_RM_DISPATCH_EXHAUSTED', contribution: 'establishes' }
     ],
     METAR_BELOW_ILS_MINIMA: [
@@ -51,10 +51,10 @@ var DefendAbleConfidence = (function () {
       { conclusionId: 'DT14_HIDDEN_DEFECT_LIMB1', contribution: 'establishes' },
       { conclusionId: 'U7_EC_ESTABLISHED', contribution: 'corroborates' }
     ],
-    AIMS_18HR_WAKE_BREACHED_BY_EC_TIMING: [
+    CREWREC_18HR_WAKE_BREACHED_BY_EC_TIMING: [
       { conclusionId: 'DT20_WAKE_RULE_EC_CAUSED', contribution: 'establishes' }
     ],
-    AIMS_18HR_WAKE_BREACHED_INDEPENDENTLY: [
+    CREWREC_18HR_WAKE_BREACHED_INDEPENDENTLY: [
       { conclusionId: 'DT20_WAKE_RULE_EC_CAUSED', contribution: 'undermines' },
       { conclusionId: 'U8_RM_CREW_RECOVERY', contribution: 'undermines' }
     ],
@@ -67,10 +67,10 @@ var DefendAbleConfidence = (function () {
     GROUND_HANDLER_HOTAC_PROVIDED: [
       { conclusionId: 'U10_ART9_HOTEL_MET', contribution: 'establishes' }
     ],
-    HERMES_ART8_OFFER_EVIDENCED: [
+    CORRESP_ART8_OFFER_EVIDENCED: [
       { conclusionId: 'U9_ART8_COMPLIED', contribution: 'establishes' }
     ],
-    HERMES_NO_ART8_OFFER: [
+    CORRESP_NO_ART8_OFFER: [
       { conclusionId: 'U9_ART8_COMPLIED', contribution: 'undermines' }
     ]
   };

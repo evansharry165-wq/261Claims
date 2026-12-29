@@ -727,12 +727,12 @@ h1, h2, h3, .greeting, .zone-title, .panel-title, .ch-name,
 }
 
 /* ═══════════════════════════════════════════════════════
-   easyJet brand theme — colour override
+   brand theme — colour override
    Prepended automatically — do not edit this block manually.
    ═══════════════════════════════════════════════════════ */
 
 :root {
-  /* Accent → easyJet orange */
+  /* Accent → brand orange */
   --accent:           #FF6600;
   --accent2:          #E55A00;
   --accent-faint:     #FFF4EE;
@@ -936,4 +936,4 @@ html, body {
   border-bottom-color: #FF6600 !important;
 }
 
-/* ══ End easyJet brand override ══ */
+/* ══ End brand override ══ */

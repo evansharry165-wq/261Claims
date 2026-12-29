@@ -2,7 +2,7 @@
  * DefendAble — case-level Evidence Repository.
  *
  * Bridge between the raw evidence-collection GitHub feed and a case's own
- * permanent evidence bundle. When Sam (or the lawyer) confirms a piece of
+ * permanent evidence bundle. When the evidence user (or the lawyer) confirms a piece of
  * evidence-collection data is genuinely relevant to a case, we snapshot the
  * item into case_packet.evidenceRepository so it survives:
  *   - the source's 90-day retention window
@@ -411,7 +411,7 @@
       }
     } catch(e){ if (global.console) console.debug('signal-back pushNotification failed:', e); }
     /* Also add a lightweight document reference so attached evidence appears in the case's Documents tab —
-       this closes the loop Harry described: "grab it, save it, upload it into the repository where it joins the cases documents". */
+       this closes the loop: "grab it, save it, upload it into the repository where it joins the cases documents". */
     if (global.CaseFiling.addDocument){
       try {
         global.CaseFiling.addDocument(caseRef, {

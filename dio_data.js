@@ -120,7 +120,7 @@
     var l = String(text || '').toLowerCase();
     if (l.indexOf('metar') >= 0 || l.indexOf('sigmet') >= 0 || l.indexOf('weather') >= 0) return 'Met Office / METAR';
     if (l.indexOf('crco') >= 0 || l.indexOf('eurocontrol') >= 0 || l.indexOf('atfm') >= 0) return 'Eurocontrol B2B';
-    if (l.indexOf('crew') >= 0 || l.indexOf('fdp') >= 0) return 'MAX OPS / Crew scheduling';
+    if (l.indexOf('crew') >= 0 || l.indexOf('fdp') >= 0) return 'Passenger comms / Crew scheduling';
     if (l.indexOf('notam') >= 0) return 'FAA / AutoRouter NOTAM feed';
     if (l.indexOf('montreal') >= 0 || l.indexOf('third-party') >= 0) return 'Contract archive · DIO chase';
     return null;
@@ -186,7 +186,7 @@
         ['chart','chart'],['synoptic','pressure'],['met office','met office'],
         ['track','track'],['opensky','track'],['adsb','track'],
         ['aviation herald','incident'],['news','news'],
-        ['dpm','dpm'],['max ops','max ops'],['flight ops','ops'],['ops review','ops'],
+        ['duty manager','duty manager'],['passenger comms','passenger comms'],['flight ops','ops'],['ops review','ops'],
         ['airport','airport'],['runway','runway'],['ground','ground'],
       ];
       var kwHit = kwPairs.some(function (pair) {

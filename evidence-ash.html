@@ -90,7 +90,7 @@ html,body{height:100%;font-family:var(--font);background:var(--surface2);color:v
       <p>The Quantitative Volcanic Ash (QVA) feed from Met Office VAAC London became operational 27 November 2025. It is the gold-standard evidence for any ash-cloud defence — McDonagh C-12/11 pattern — and did not exist as a machine-readable feed before that date. London and Toulouse VAACs are the first two centres offering it. Free, no fee, but access is human-gated via written request.</p>
 
       <ol class="step-list">
-        <li><strong>Send the subscription email</strong> to <span style="font-family:var(--mono);color:var(--accent)">QVA@metoffice.gov.uk</span> from <span style="font-family:var(--mono);color:var(--accent)">harryevans15@icloud.com</span>. Template below.</li>
+        <li><strong>Send the subscription email</strong> to <span style="font-family:var(--mono);color:var(--accent)">QVA@metoffice.gov.uk</span> from <span style="font-family:var(--mono);color:var(--accent)">your registered email address</span>. Template below.</li>
         <li><strong>Wait for VAAC London reply</strong> with API endpoint + credentials (typically 5–10 working days).</li>
         <li><strong>Add credentials as GitHub Actions secret</strong> <span style="font-family:var(--mono);color:var(--accent)">VAAC_QVA_KEY</span> in the evidence-collection repository settings.</li>
         <li><strong>Replace the stub pull()</strong> in <span style="font-family:var(--mono);color:var(--accent)">sources/vaac_london_qva.py</span> with the real authenticated fetch (docstring in that file has the template).</li>
@@ -105,7 +105,7 @@ evidence in EC261/UK261 airline-defence cases (McDonagh C-12/11 pattern).
 We will consume the feed via authenticated pull. Delivery preference:
 HTTPS endpoint with API key.
 
-Contact: Harry Evans, harryevans15@icloud.com
+Contact: (your name and email)
 Organisation website: (add when available)</div>
     </div>
 

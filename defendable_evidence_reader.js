@@ -32,7 +32,7 @@
      Extend this map as we add more sources or refine the engine's evidence catalogue. */
   var SOURCES = [
     { id: 'aviationweather-metar-taf',  category: 'Weather',           provider: 'NOAA AviationWeather.gov', evidenceRows: ['metar', 'taf', 'ogimet', 'met-office-dihf'] },
-    { id: 'opensky-flight-tracks',      category: 'Flight tracks',     provider: 'OpenSky Network',          evidenceRows: ['flight-track', 'diversion-track', 'tops-track'] },
+    { id: 'opensky-flight-tracks',      category: 'Flight tracks',     provider: 'OpenSky Network',          evidenceRows: ['flight-track', 'diversion-track', 'ops_log-track'] },
     { id: 'nasa-firms-wildfires',       category: 'Natural disaster',  provider: 'NASA FIRMS',               evidenceRows: ['wildfire-proximity', 'natural-disaster'] },
     { id: 'copernicus-effis',           category: 'Natural disaster',  provider: 'Copernicus EFFIS',         evidenceRows: ['wildfire-proximity', 'natural-disaster', 'ems-activation'] },
     { id: 'dgac-france-notices',        category: 'Industrial action', provider: 'DGAC France',              evidenceRows: ['third-party-ia-notice', 'atc-strike-notice'] },

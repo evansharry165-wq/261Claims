@@ -300,11 +300,11 @@
         kind: 'atfm', attachedAt: '2026-05-24T10:33:00Z', attachedBy: 'SB',
         summary: 'ATFM regulation LZL30A — Valencia arrivals, weather cause, 1310-1745Z',
         snapshot: { regulationId:'LZL30A', reason:'Weather - CB/TS', fromTime:'2026-03-14T13:10Z', toTime:'2026-03-14T17:45Z' } },
-      { itemKey: 'seed-a9-vlc-14032026', sourceId: 'internal-max-ops', sourceProvider: 'MAX OPS (customer comms)',
+      { itemKey: 'seed-a9-vlc-14032026', sourceId: 'internal-pax-log', sourceProvider: 'Passenger comms log (customer comms)',
         kind: 'chart', attachedAt: '2026-05-25T09:04:00Z', attachedBy: 'SB',
         summary: 'Article 9 duty-of-care records — Valencia refreshment vouchers × 148 pax',
         note: 'Vouchers issued at gate 14:35Z. Hotel offered but declined per pax email.',
-        snapshot: { source:'MAX OPS', voucherCount:148, hotelOffered:true, hotelAccepted:false } },
+        snapshot: { source:'Passenger comms log', voucherCount:148, hotelOffered:true, hotelAccepted:false } },
     ]);
 
     /* Sarah Taylor DEF-2026-EW-0076 — complete case at drafting stage.
@@ -429,7 +429,7 @@
 
 
 
-    /* P3 · Sam-prep · Pre-computed hash-chained audit trail for the same seeded
+    /* P3 · Pre-computed hash-chained audit trail for the same seeded
        attachments above.  Hashes were computed at build time with the exact same
        payload construction the runtime uses (see case_audit_trail.js _doAppend),
        so "Verify chain" passes on first open with no runtime rehashing needed. */
@@ -443,7 +443,7 @@
       {"seq":1,"ts":"2026-05-24T10:12:00Z","actor":"SB","action":"attach","itemKey":"seed-metar-LEVC-140326","itemId":"SEED-DEF-2026-EW-0089-1","sourceId":"aviationweather-metar-taf","summary":"METAR LEVC 141350Z TSRA BKN020CB — Valencia thunderstorm activity confirmed at ATA","note":null,"prevHash":"0000000000000000000000000000000000000000000000000000000000000000","hash":"91952d1ecc040ecc955b9f419505739d7569ab560b70f5120ad47a87cf1fd4ff"},
       {"seq":2,"ts":"2026-05-24T10:18:00Z","actor":"SB","action":"attach","itemKey":"seed-sigmet-EGTT-140326","itemId":"SEED-DEF-2026-EW-0089-2","sourceId":"aviationweather-metar-taf","summary":"SIGMET EGTT 141200-141800 — embedded TS with cell tops FL340 over Iberia","note":null,"prevHash":"91952d1ecc040ecc955b9f419505739d7569ab560b70f5120ad47a87cf1fd4ff","hash":"b00ed21e8278e95dc2126e2b700211a6cfd20260ff101d96738168d64c35b4db"},
       {"seq":3,"ts":"2026-05-24T10:33:00Z","actor":"SB","action":"attach","itemKey":"seed-atfm-LZL30A-140326","itemId":"SEED-DEF-2026-EW-0089-3","sourceId":"eurocontrol-nm-public","summary":"ATFM regulation LZL30A — Valencia arrivals, weather cause, 1310-1745Z","note":null,"prevHash":"b00ed21e8278e95dc2126e2b700211a6cfd20260ff101d96738168d64c35b4db","hash":"71eaf28935e0a8e4cd6d0d4927fcf4b30dbd3a4bb46ed0facfa5098810bbe616"},
-      {"seq":4,"ts":"2026-05-25T09:04:00Z","actor":"SB","action":"attach","itemKey":"seed-a9-vlc-14032026","itemId":"SEED-DEF-2026-EW-0089-4","sourceId":"internal-max-ops","summary":"Article 9 duty-of-care records — Valencia refreshment vouchers × 148 pax","note":null,"prevHash":"71eaf28935e0a8e4cd6d0d4927fcf4b30dbd3a4bb46ed0facfa5098810bbe616","hash":"7e9b403258f5dd21a1c20b3b4ec483f2242abb369738ad4a2554c8231a2d4ff4"}
+      {"seq":4,"ts":"2026-05-25T09:04:00Z","actor":"SB","action":"attach","itemKey":"seed-a9-vlc-14032026","itemId":"SEED-DEF-2026-EW-0089-4","sourceId":"internal-pax-log","summary":"Article 9 duty-of-care records — Valencia refreshment vouchers × 148 pax","note":null,"prevHash":"71eaf28935e0a8e4cd6d0d4927fcf4b30dbd3a4bb46ed0facfa5098810bbe616","hash":"2d55033d117fbed8cde2c086c68d301cb3106a2f92e4d8754c8842c9364458ba"}
     ]);
 
     seedAuditChain('DEF-2026-EW-0076', [

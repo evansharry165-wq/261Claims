@@ -227,7 +227,7 @@ var DefendAbleDemoV2 = (function () {
       delayExceeds5Hours: d5 || ond,
       artEightOfferEvidenced: triggered ? 'UNKNOWN' : 'NOT_APPLICABLE',
       artEightRisk: triggered ? 'MEDIUM' : 'NONE',
-      artEightNote: triggered ? 'Confirm MAX-OPS rerouting/reimbursement offer documented.' : 'Art 8 not triggered on current facts.'
+      artEightNote: triggered ? 'Confirm Passenger comms log rerouting/reimbursement offer documented.' : 'Art 8 not triggered on current facts.'
     };
   }
 
@@ -276,9 +276,9 @@ var DefendAbleDemoV2 = (function () {
           { id: 'DT-01', type: 'disruption', chainEventRef: 'E1', question: 'ATC/ATFM — extraordinary circumstances?', status: 'green', statusLabel: 'EC CONFIRMED', conclusion: 'Third-party ATC flow control satisfies both Wallentin-Hermann limbs. Pešková C-315/15.', authority: 'Pešková; Wallentin-Hermann', dataUsed: 'Eurocontrol ATFM; Operational delay records system', chainConsequence: 'EC established at root — chain unbroken if reasonable measures met.' }
         ],
         verdict: 'DEFEND_WITH_CONDITIONS',
-        verdictConditions: ['HOTAC and catering records on file for overnight OND (Art 9)', 'Art 8 rerouting/reimbursement offer evidenced in MAX-OPS once delay exceeded 5 hours'],
+        verdictConditions: ['HOTAC and catering records on file for overnight OND (Art 9)', 'Art 8 rerouting/reimbursement offer evidenced in Passenger comms log once delay exceeded 5 hours'],
         verdictSub: 'Clean ATC/ATFM extraordinary circumstances. Curfew-driven OND is direct consequence. Confirm Art 9 hotel and Art 8 offer before Letter of Response.',
-        verdictFlags: [{ type: 'action', text: 'Pull HOTAC records for overnight delay' }, { type: 'action', text: 'Confirm Art 8 offer in MAX-OPS' }]
+        verdictFlags: [{ type: 'action', text: 'Pull HOTAC records for overnight delay' }, { type: 'action', text: 'Confirm Art 8 offer in Passenger comms log' }]
       });
     },
 
@@ -337,7 +337,7 @@ var DefendAbleDemoV2 = (function () {
           { pointId: 'IP1', chainEventRef: 'E3', description: 'Alternative aircraft deployment before 3-hour threshold', evidenceRequired: 'Operational delay records system fleet state', evidenceStatus: 'UNKNOWN', outcome: 'UNKNOWN', legalConsequence: 'Failure to deploy spare aircraft defeats EC even if root cause is EC', riskLevel: 'amber' }
         ],
         verdict: 'DEFEND_WITH_CONDITIONS',
-        verdictConditions: ['Disruption data system confirms CDG handler action is third-party (not own staff)', 'Operational delay records system confirms no recoverable spare aircraft was available (not merely und deployed)', 'Art 9 HOTAC evidenced for OND', 'Art 8 offer evidenced in MAX-OPS'],
+        verdictConditions: ['Disruption data system confirms CDG handler action is third-party (not own staff)', 'Operational delay records system confirms no recoverable spare aircraft was available (not merely und deployed)', 'Art 9 HOTAC evidenced for OND', 'Art 8 offer evidenced in Passenger comms log'],
         verdictSub: 'Strong EC candidates at E1 (ATC) and E2 (third-party handler strike). Network recovery and crew FTL are downstream. Confirm handler is third-party not Krüsemann own-staff, and reasonable measures on spare aircraft before final DEFEND.',
         verdictFlags: [
           { type: 'action', text: 'Disruption data system classification — handler strike must be third-party' },
@@ -582,7 +582,7 @@ var DefendAbleDemoV2 = (function () {
       artEightStatus: artEight(text),
       verdict: cfg.verdict || 'INVESTIGATE',
       verdictConditions: cfg.verdictConditions || [],
-      verdictSub: cfg.verdictSub || 'Demo analysis complete — verify evidence pack in Databricks before triage decision.',
+      verdictSub: cfg.verdictSub || 'Demo analysis complete — verify evidence pack in the data warehouse before triage decision.',
       verdictFlags: cfg.verdictFlags || [{ type: 'note', text: 'Demo intelligence — confirm all pulls in Repository before response' }]
     };
   }

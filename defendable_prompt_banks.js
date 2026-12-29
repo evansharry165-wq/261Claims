@@ -1,6 +1,5 @@
 /**
  * DefendAble — Prompt keyword → knowledge bank map
- * Spec: specs/defendable_prompt_spec.md · Prototype: specs/defendable_prompt_v1.html
  * Content maintained separately from RM_DB / EVIDENCE_DB; tree ids align with type map.
  */
 var DefendAblePromptBanks = (function () {

@@ -546,18 +546,18 @@ var DT=[
 /* auto: API-ready pull (labelled, hollow) */
 var LIB={
   /* ─ ALWAYS REQUIRED ─ */
-  tops:      {name:'Operational delay records system — Operational Evidence Pack',            tier:'K', why:'Primary operational record for the disruption. Includes flight details for all legs (outbound, inbound, diverted and repositioning), legislation evidence reports, and airport details for every airport involved.', components:['Flight details — outbound, inbound, diverted & repositioning','Legislation evidence reports','Airport details — LTN, BCN & VLC'], src:'Internal — Operational delay records system', link:null, auto:true,  api:'Auto-pull by flight number — Operational delay records system API connection pending'},
-  disco:     {name:'Disruption data system — Disruption Record',                   tier:'K', why:'Operational disruption log. Records the sequence of events, decisions, and communications during the disruption. Core narrative source for every pack.',                                                           src:'Internal — Disruption data system',         link:null, auto:true,  api:'Auto-pull by flight number and date — Disruption data system API connection pending'},
-  aims:      {name:'Crew scheduling system — Crew Route & FDP',                     tier:'K', why:'Crew route, duty tables and FDP calculation. Confirms planned and actual crew route, report time, max FDP, buffer calculation, and whether duty limits were observed.', components:['Crew route tables','FDP calculation & buffer'], src:'Internal — Crew scheduling system',          link:null, auto:true,  api:'Auto-pull by crew identifiers and date — Crew scheduling system API connection pending'},
-  safetynet: {name:'Safety reporting system Reports',                           tier:'K', why:'Safety and operational event records. Required on every evidence pack and for all diversions regardless of disruption type.',                                                                                      src:'Internal — Safety reporting system',     link:null, auto:true,  api:'Auto-pull by flight number — Safety reporting system API connection pending'},
+  ops_log:      {name:'Operational delay records system — Operational Evidence Pack',            tier:'K', why:'Primary operational record for the disruption. Includes flight details for all legs (outbound, inbound, diverted and repositioning), legislation evidence reports, and airport details for every airport involved.', components:['Flight details — outbound, inbound, diverted & repositioning','Legislation evidence reports','Airport details — LTN, BCN & VLC'], src:'Internal — Operational delay records system', link:null, auto:true,  api:'Auto-pull by flight number — Operational delay records system API connection pending'},
+  disruption_log:     {name:'Disruption data system — Disruption Record',                   tier:'K', why:'Operational disruption log. Records the sequence of events, decisions, and communications during the disruption. Core narrative source for every pack.',                                                           src:'Internal — Disruption data system',         link:null, auto:true,  api:'Auto-pull by flight number and date — Disruption data system API connection pending'},
+  crew_log:      {name:'Crew scheduling system — Crew Route & FDP',                     tier:'K', why:'Crew route, duty tables and FDP calculation. Confirms planned and actual crew route, report time, max FDP, buffer calculation, and whether duty limits were observed.', components:['Crew route tables','FDP calculation & buffer'], src:'Internal — Crew scheduling system',          link:null, auto:true,  api:'Auto-pull by crew identifiers and date — Crew scheduling system API connection pending'},
+  safety_log: {name:'Safety reporting system Reports',                           tier:'K', why:'Safety and operational event records. Required on every evidence pack and for all diversions regardless of disruption type.',                                                                                      src:'Internal — Safety reporting system',     link:null, auto:true,  api:'Auto-pull by flight number — Safety reporting system API connection pending'},
   eurocontrol:{name:'Eurocontrol — Oplogs, Flight Data & Regulations',tier:'K',why:'Operator logs, network flight data and ATFM regulations. Central to any ATC or airspace extraordinary circumstances argument. Additional NOP reference documents may be required.', components:['Operator logs (Oplogs)','Network flight data','ATFM regulations','Additional NOP reference documents'], src:'Eurocontrol NOP', link:'https://www.public.nm.eurocontrol.int/PUBPORTAL/gateway/spec/', auto:true, api:'Auto-pull by departure airport and date — Eurocontrol API connection pending'},
   /* ─ SECONDARY ─ */
-  connected: {name:'Flight planning portal — Flight Plans & Scratchpads',tier:'S', why:'Pre-departure flight planning documents. Shows crew awareness of conditions before departure and operational planning decisions.',                                                                               src:'Internal — flight planning portal',link:null,auto:true,  api:'Auto-pull by flight number — flight planning portal API connection pending'},
+  flight_portal: {name:'Flight planning portal — Flight Plans',tier:'S', why:'Pre-departure flight planning documents. Shows crew awareness of conditions before departure and operational planning decisions.',                                                                               src:'Internal — flight planning portal',link:null,auto:true,  api:'Auto-pull by flight number — flight planning portal API connection pending'},
   network_out:{name:'Network Outlook Brief',                       tier:'S', why:'Eurocontrol pre-departure network brief confirming anticipated disruptions across the network on the day of the flight.',                                                                                        src:'Eurocontrol NOP',          link:'https://www.public.nm.eurocontrol.int/PUBPORTAL/gateway/spec/', auto:true, api:'Auto-pull by date — Eurocontrol API connection pending'},
   lido:      {name:'Flight planning system — Flight Plans & Fuel Figures',          tier:'S', why:'Aircraft flight planning data including fuel loads and routing. Demonstrates pre-departure operational planning.',                                                                                                 src:'Internal — flight planning system',          link:null, auto:true,  api:'Auto-pull by flight number — flight planning system API connection pending'},
-  hermes:    {name:'ACARS / aircraft–ops correspondence log',                       tier:'S', why:'Aircraft-to-operations communications during the flight. Provides the real-time operational picture during the disruption.',                                                                                     src:'Internal — ACARS correspondence log',        link:null, auto:true,  api:'Auto-pull by flight number — ACARS log API connection pending'},
-  max_ops:   {name:'Passenger communications log (SMS / email)',          tier:'S', why:'SMS and email notifications sent to passengers. Confirms duty of care obligations were met and passengers were kept informed.',                                                                                   src:'Internal — passenger communications',       link:null, auto:true,  api:'Auto-pull by flight number — passenger communications API connection pending'},
-  dpm:       {name:'Duty manager operational notes',                                   tier:'S', why:'Disruption Planning Manager operational notes. Records decisions made and rationale for diversion, delay, or other operational action.',                                                                         src:'Internal — duty manager notes',           link:null, auto:false, api:null},
+  acars_msgs:    {name:'ACARS / aircraft–ops correspondence log',                       tier:'S', why:'Aircraft-to-operations communications during the flight. Provides the real-time operational picture during the disruption.',                                                                                     src:'Internal — ACARS correspondence log',        link:null, auto:true,  api:'Auto-pull by flight number — ACARS log API connection pending'},
+  pax_log:   {name:'Passenger communications log (SMS / email)',          tier:'S', why:'SMS and email notifications sent to passengers. Confirms duty of care obligations were met and passengers were kept informed.',                                                                                   src:'Internal — passenger communications',       link:null, auto:true,  api:'Auto-pull by flight number — passenger communications API connection pending'},
+  duty_log:       {name:'Duty manager operational notes',                                   tier:'S', why:'Disruption Planning Manager operational notes. Records decisions made and rationale for diversion, delay, or other operational action.',                                                                         src:'Internal — duty manager notes',           link:null, auto:false, api:null},
   internal_email:{name:'Internal Emails — Operations / Crewing',  tier:'S', why:'ICC alerts, diversion notifications, HOTAC and coach decisions. Confirms the operational picture and passenger care decisions taken during the disruption.',                                                     src:'Internal mailboxes',       link:null, auto:false, api:null},
   ops_review:{name:'Daily Ops Review',                            tier:'S', why:'Operations centre daily summary. Provides the broader network context for the disruption on the day.',                                                                                                           src:'Internal — Operations',    link:null, auto:false, api:null},
   flightradar:{name:'Flightradar24 — Flight Track',               tier:'S', why:'Flight tracking data confirming actual flight path, diversion point, and arrival time. Required for all diversions.',                                                                                           src:'Flightradar24',            link:'https://www.flightradar24.com', auto:true, api:'Auto-pull by flight number and date — Flightradar24 API connection pending'},
@@ -568,7 +568,7 @@ var LIB={
   met_office:{name:'Met Office — Daily Impact Hazard Forecast',   tier:'K', why:'Met Office hazard forecast confirming dangerous weather conditions. Supports extraordinary circumstances classification for weather disruptions.',                                                                 src:'Met Office',               link:'https://www.metoffice.gov.uk', auto:true, api:'Auto-pull by date and region — Met Office API connection pending'},
   notam:     {name:'NOTAM Records',                               tier:'K', why:'Aerodrome notices confirming active restrictions. Essential for closure, runway, and industrial action claims.',                                                                                                 src:'NOTAM Search',             link:'https://notams.aim.faa.gov/notamSearch/nsapp.html#/', auto:true, api:'Auto-pull by airport ICAO and date — NOTAM API connection pending'},
   lightning: {name:'Lightning Maps — Strike Records',             tier:'K', why:'Confirms lightning strike activity in the area at the time. Required for lightning strike and severe weather claims.',                                                                                           src:'Lightning Maps',           link:'https://www.lightningmaps.org/blitzortung/europe/index.php?lang=en', auto:true, api:'Auto-pull by location and time — Lightning Maps API connection pending'},
-  amos:      {name:'Maintenance records system — Technical Event Record',               tier:'K', why:'Aircraft maintenance and technical log for the event. Confirms nature and extent of technical disruption. Required for birdstrike, lightning, ground damage, and technical claims.',                            src:'Internal — Maintenance records system',          link:null, auto:true,  api:'Auto-pull by aircraft registration and date — Maintenance records system API connection pending'},
+  maint_log:      {name:'Maintenance records system — Technical Event Record',               tier:'K', why:'Aircraft maintenance and technical log for the event. Confirms nature and extent of technical disruption. Required for birdstrike, lightning, ground damage, and technical claims.',                            src:'Internal — Maintenance records system',          link:null, auto:true,  api:'Auto-pull by aircraft registration and date — Maintenance records system API connection pending'},
   wildfire:  {name:'EFFIS — Wildfire Map',                        tier:'K', why:'European wildfire mapping confirming active fire locations. Required for natural disaster claims involving fire or smoke disruption.',                                                                            src:'Copernicus EFFIS',         link:'https://forest-fire.emergency.copernicus.eu/apps/effis_current_situation/', auto:true, api:'Auto-pull by location and date — EFFIS API connection pending'},
   /* ─ WIDER ─ */
   case_studies:  {name:'Case Studies',                            tier:'W', why:'Precedent cases relevant to this disruption type. Provides legal context and supports the defence argument.',                                                                                                    src:'Evidence Information — 2. Case Studies', link:null, auto:false, api:null},
@@ -591,84 +591,84 @@ var LIB={
 /* key / secondary / wider grouped per type */
 var MATRIX={
   'ATC Restrictions':{
-    K:['tops','disco','aims','safetynet','eurocontrol','notam'],
-    S:['connected','network_out','lido','hermes','max_ops','dpm','internal_email','flightradar','flightstats','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol','notam'],
+    S:['flight_portal','network_out','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','flightstats','ops_review'],
     W:['case_studies','eurocontrol_w','caa_docs','ac_ops','airport_info']
   },
   'Weather':{
-    K:['tops','disco','aims','safetynet','eurocontrol','ogimet','met_office','notam'],
-    S:['connected','network_out','lido','hermes','max_ops','dpm','internal_email','flightradar','flightstats','ops_review','airport_web'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol','ogimet','met_office','notam'],
+    S:['flight_portal','network_out','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','flightstats','ops_review','airport_web'],
     W:['case_studies','weather_briefs','eurocontrol_w','caa_docs','ac_ops','airport_info','montreal_conv']
   },
   'Airport/Runway Closure':{
-    K:['tops','disco','aims','safetynet','eurocontrol','notam'],
-    S:['connected','network_out','lido','hermes','max_ops','dpm','internal_email','flightradar','flightstats','airport_web','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol','notam'],
+    S:['flight_portal','network_out','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','flightstats','airport_web','ops_review'],
     W:['case_studies','caa_docs','ac_ops','airport_info','flight_plan']
   },
   'Airport System Failure':{
-    K:['tops','disco','aims','safetynet','eurocontrol'],
-    S:['connected','network_out','lido','hermes','max_ops','dpm','internal_email','flightradar','flightstats','airport_web','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol'],
+    S:['flight_portal','network_out','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','flightstats','airport_web','ops_review'],
     W:['case_studies','caa_docs','ac_ops','airport_info']
   },
   'Industrial Action':{
-    K:['tops','disco','aims','safetynet','eurocontrol','notam'],
-    S:['connected','network_out','lido','hermes','max_ops','dpm','internal_email','flightradar','airport_web','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol','notam'],
+    S:['flight_portal','network_out','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','airport_web','ops_review'],
     W:['case_studies','caa_docs','policies','eurocontrol_w','airport_info']
   },
   'Technical Issues':{
-    K:['tops','disco','aims','safetynet','amos'],
-    S:['connected','lido','hermes','max_ops','dpm','internal_email','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','maint_log'],
+    S:['flight_portal','lido','acars_msgs','pax_log','duty_log','internal_email','ops_review'],
     W:['case_studies','tech_docs','ac_ops','caa_docs','witness_cases']
   },
   'Birdstrike':{
-    K:['tops','disco','aims','safetynet','amos','eurocontrol'],
-    S:['connected','lido','hermes','dpm','internal_email','flightradar','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','maint_log','eurocontrol'],
+    S:['flight_portal','lido','acars_msgs','duty_log','internal_email','flightradar','ops_review'],
     W:['case_studies','tech_docs','ac_ops','caa_docs']
   },
   'Lightning Strike':{
-    K:['tops','disco','aims','safetynet','amos','ogimet','met_office','lightning'],
-    S:['connected','lido','hermes','max_ops','dpm','internal_email','flightradar','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','maint_log','ogimet','met_office','lightning'],
+    S:['flight_portal','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','ops_review'],
     W:['case_studies','weather_briefs','tech_docs','ac_ops','caa_docs']
   },
   'Ground Damage':{
-    K:['tops','disco','aims','safetynet','amos','eurocontrol'],
-    S:['connected','lido','hermes','max_ops','dpm','notam','internal_email','flightradar','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','maint_log','eurocontrol'],
+    S:['flight_portal','lido','acars_msgs','pax_log','duty_log','notam','internal_email','flightradar','ops_review'],
     W:['case_studies','tech_docs','ac_ops','airport_info','caa_docs']
   },
   'Medical Emergency':{
-    K:['tops','disco','aims','safetynet','eurocontrol'],
-    S:['connected','lido','hermes','max_ops','dpm','internal_email','flightradar','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol'],
+    S:['flight_portal','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','ops_review'],
     W:['case_studies','caa_docs','ac_ops','welfare_docs','witness_cases']
   },
   'Disruptive Passenger':{
-    K:['tops','disco','aims','safetynet','eurocontrol'],
-    S:['connected','lido','hermes','max_ops','dpm','internal_email','flightradar','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol'],
+    S:['flight_portal','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','ops_review'],
     W:['case_studies','policies','caa_docs','welfare_docs','witness_cases']
   },
   'Natural Disaster':{
-    K:['tops','disco','aims','safetynet','eurocontrol','notam','wildfire'],
-    S:['connected','network_out','lido','hermes','max_ops','dpm','internal_email','flightradar','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol','notam','wildfire'],
+    S:['flight_portal','network_out','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','ops_review'],
     W:['case_studies','weather_briefs','caa_docs','ac_ops','airport_info']
   },
   'Security Alert':{
-    K:['tops','disco','aims','safetynet','eurocontrol','notam'],
-    S:['connected','lido','hermes','max_ops','dpm','internal_email','flightradar','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol','notam'],
+    S:['flight_portal','lido','acars_msgs','pax_log','duty_log','internal_email','flightradar','ops_review'],
     W:['case_studies','caa_docs','policies','ac_ops','airport_info']
   },
   'Passenger Welfare':{
-    K:['tops','disco','aims','safetynet','eurocontrol'],
-    S:['connected','lido','hermes','max_ops','dpm','internal_email','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol'],
+    S:['flight_portal','lido','acars_msgs','pax_log','duty_log','internal_email','ops_review'],
     W:['case_studies','welfare_docs','policies','caa_docs','witness_cases']
   },
   'Political Unrest':{
-    K:['tops','disco','aims','safetynet','eurocontrol','notam'],
-    S:['connected','network_out','lido','hermes','max_ops','dpm','internal_email','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log','eurocontrol','notam'],
+    S:['flight_portal','network_out','lido','acars_msgs','pax_log','duty_log','internal_email','ops_review'],
     W:['case_studies','caa_docs','policies','eurocontrol_w','airport_info']
   },
   /* Overnight Delays secondary type */
   'Crew Hours / Overnight Delay':{
-    K:['tops','disco','aims','safetynet'],
-    S:['connected','lido','hermes','max_ops','dpm','internal_email','ops_review'],
+    K:['ops_log','disruption_log','crew_log','safety_log'],
+    S:['flight_portal','lido','acars_msgs','pax_log','duty_log','internal_email','ops_review'],
     W:['overnight_docs','crew_docs','caa_docs','ac_ops','case_studies']
   },
 };
@@ -1366,9 +1366,9 @@ function _doPullFromRepository(){
   // Pull all evidence that is already available in the repository or via API
   // These are items the solicitor can retrieve themselves without DIO involvement
   var REPO_AVAILABLE=[
-    'tops','disco','aims','safetynet',
+    'ops_log','disruption_log','crew_log','safety_log',
     'eurocontrol','ogimet','met_office','notam',
-    'connected','network_out','lido','hermes','max_ops','dpm','internal_email',
+    'flight_portal','network_out','lido','acars_msgs','pax_log','duty_log','internal_email',
     'flightradar','flightstats','ops_review','airport_web',
     'case_studies','weather_briefs','eurocontrol_w','caa_docs','ac_ops','airport_info',
     'overnight_docs','crew_docs'
@@ -1406,9 +1406,9 @@ function _doRequestAllOutstanding(){
   // Raise DIO requests for items NOT resolved by the repository pull
   // Only the Montreal Convention third-party contract requires DIO involvement
   var AUTO_RESOLVE=[
-    'tops','disco','aims','safetynet',
+    'ops_log','disruption_log','crew_log','safety_log',
     'eurocontrol','ogimet','met_office','notam',
-    'connected','network_out','lido','hermes','max_ops','dpm','internal_email',
+    'flight_portal','network_out','lido','acars_msgs','pax_log','duty_log','internal_email',
     'flightradar','flightstats','ops_review','airport_web',
     'case_studies','weather_briefs','eurocontrol_w','caa_docs','ac_ops','airport_info',
     'overnight_docs','crew_docs'
@@ -1793,8 +1793,8 @@ function switchUser(id){
     {id:'crco',       label:'Eurocontrol CRCO reference',         source:'Eurocontrol NM'},
     {id:'oplog',      label:'Operational delay records (ATD/ATA)','source':'internal · ops-log'},
     {id:'commander',  label:'Commander report + ACARS trace',     source:'internal · ACARS'},
-    {id:'crew',       label:'Crew FDP / roster records',          source:'internal · AIMS'},
-    {id:'article9',   label:'Article 9 duty-of-care vouchers',    source:'internal · MAX OPS'},
+    {id:'crew',       label:'Crew FDP / roster records',          source:'internal · Crew records'},
+    {id:'article9',   label:'Article 9 duty-of-care vouchers',    source:'internal · Passenger comms log'},
     {id:'rerouting',  label:'Third-party rerouting evidence',     source:'internal · scheduling'},
     {id:'strike',     label:'Third-party industrial-action notice','source':'DGAC / ENAC / news'},
     {id:'news',       label:'Aviation Herald incident report',    source:'Aviation Herald'},

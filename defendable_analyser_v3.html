@@ -5832,11 +5832,11 @@ Begin: ${ogimetBase}0000 · End: ${ogimetBase}2359</div>
 
       const lower = text.toLowerCase();
       const hints = [];
-      if (/amos|maintenance|engineering record/.test(lower))
+      if (/maint_log|maintenance|engineering record/.test(lower))
         hints.push('↳ Engineering event record referenced — confirm it has been obtained from maintenance');
-      if (/occurrence|safety report|mor\b|safetynet/.test(lower))
+      if (/occurrence|safety report|mor\b|safety_log/.test(lower))
         hints.push('↳ Occurrence report referenced — ensure filed and obtained');
-      if (/aims|crew duty|fdp|flight duty|duty hours/.test(lower))
+      if (/crew_log|crew duty|fdp|flight duty|duty hours/.test(lower))
         hints.push('↳ Crew duty records referenced — request from crew scheduling system');
       if (/ogimet|metar|taf|weather data|met office/.test(lower))
         hints.push('↳ Meteorological records referenced — download from national met authority');

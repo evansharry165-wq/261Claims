@@ -129,7 +129,7 @@ var DefendAbleDecideWorkspace = (function () {
         (g.gaps || []).forEach(function (gap) {
           var name = gap.name || gap.libKey || 'Evidence';
           var lib = String(gap.libKey || '').toLowerCase();
-          var crit = /eurocontrol|ctot|atfm|metar|amos|tops|notam/.test(lib) ||
+          var crit = /eurocontrol|ctot|atfm|metar|maint_log|ops_log|notam/.test(lib) ||
             /eurocontrol|ctot|atfm|metar/i.test(name);
           add({
             priority: crit ? 'critical' : 'important',

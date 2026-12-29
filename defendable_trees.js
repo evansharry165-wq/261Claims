@@ -21,7 +21,7 @@ var DefendAbleTrees = (function () {
       type: 'measures',
       question: 'Were recovery and passenger care measures attempted and documented?',
       authority: 'Wallentin-Hermann para 40',
-      requiredLibKeys: ['dpm', 'tops'],
+      requiredLibKeys: ['duty_log', 'ops_log'],
       secondaryLibKeys: ['internal_email', 'ops_review'],
       conclusionIds: ['U8_RM_SLOT_RECOVERY'],
       yesMeans: 'Reasonable measures defence supported.',
@@ -62,7 +62,7 @@ var DefendAbleTrees = (function () {
           question: 'Was origin or en-route airport operations restricted (LVP, SNOWTAM, runway closure)?',
           authority: 'Systemic airport weather closure = EC; routine de-icing alone is not',
           iccPattern: /\blvp\b|\bsnowtam|\brunway closure|\ball carriers\b/i,
-          requiredLibKeys: ['tops', 'notam', 'ogimet'],
+          requiredLibKeys: ['ops_log', 'notam', 'ogimet'],
           conclusionIds: ['U7_LIMB1_INHERENCY', 'U7_EC_ESTABLISHED'],
           yesMeans: 'Airport/runway closure EC candidate at root.',
           onYes: 'DT3-G2', onNo: 'ROUTE_AWAY'
@@ -71,7 +71,7 @@ var DefendAbleTrees = (function () {
           id: 'DT3-G2', name: 'Authority-mandated closure', type: 'confirm',
           question: 'Was the closure imposed by airport authority (not carrier discretion)?',
           authority: 'NOTAM + airport statement',
-          requiredLibKeys: ['notam', 'tops'],
+          requiredLibKeys: ['notam', 'ops_log'],
           secondaryLibKeys: ['airport_web'],
           conclusionIds: ['U7_LIMB2_CONTROL'],
           iccPattern: /\brunway closure|\bsnowtam|\bairport authority\b/i,
@@ -82,7 +82,7 @@ var DefendAbleTrees = (function () {
           question: 'Was delay caused by systemic abnormal de-icing queue (not routine turnround de-ice)?',
           authority: 'Routine de-icing = ordinary; systemic abnormal may be EC',
           conditional: function (ctx) { return /\bde-ic/i.test(ctx.iccText || ''); },
-          requiredLibKeys: ['tops', 'disco'],
+          requiredLibKeys: ['ops_log', 'disruption_log'],
           iccPattern: /\bde-ic|\bdeicing\b/i,
           onYes: 'DT3-G4', onNo: 'DT3-G4', onSkip: 'DT3-G4'
         },
@@ -103,18 +103,18 @@ var DefendAbleTrees = (function () {
           question: 'Did a birdstrike or engine ingestion event occur?',
           authority: 'Pešková — per se extraordinary (regardless of damage)',
           iccPattern: /\bbirdstrike|\bbird strike|\bingestion\b/i,
-          requiredLibKeys: ['amos', 'tops', 'safetynet'],
-          findingTypes: { tops: 'AMOS_BIRDSTRIKE' },
+          requiredLibKeys: ['maint_log', 'ops_log', 'safety_log'],
+          findingTypes: { ops_log: 'MAINTREC_BIRDSTRIKE' },
           conclusionIds: ['DT4_BIRDSTRIKE_EC', 'U7_EC_ESTABLISHED'],
           yesMeans: 'Birdstrike EC established — both Wallentin-Hermann limbs satisfied on the collision itself.',
           onYes: 'DT4-G2', onNo: 'ROUTE_AWAY'
         },
         {
           id: 'DT4-G2', name: 'Mandatory inspection', type: 'confirm',
-          question: 'Was mandatory AMOS/EASA inspection completed and documented within programme scope?',
+          question: 'Was mandatory Maintenance records/EASA inspection completed and documented within programme scope?',
           authority: 'Pešková — mandatory inspection is a reasonable measure; its required duration does not negate EC',
-          requiredLibKeys: ['amos', 'tops'],
-          findingTypes: { amos: 'AMOS_NO_PRIOR_DEFECT' },
+          requiredLibKeys: ['maint_log', 'ops_log'],
+          findingTypes: { maint_log: 'MAINTREC_NO_PRIOR_DEFECT' },
           onYes: 'DT4-G3', onNo: 'DT4-G3'
         },
         {
@@ -146,7 +146,7 @@ var DefendAbleTrees = (function () {
           id: 'DT5-G1', name: 'Technical fault identified', type: 'entry',
           question: 'Was an aircraft technical fault the stated cause of disruption?',
           iccPattern: /\bhydraulic|\btechnical|\baog\b|\bdefect\b|\bmel\b/i,
-          requiredLibKeys: ['amos', 'tops'],
+          requiredLibKeys: ['maint_log', 'ops_log'],
           onYes: 'DT5-G2', onNo: 'ROUTE_AWAY'
         },
         {
@@ -197,14 +197,14 @@ var DefendAbleTrees = (function () {
           question: 'What is the root cause of FTL exhaustion (not FTL itself)?',
           authority: 'FTL alone is never EC — identify upstream event',
           iccPattern: /\bftl\b|\bfdp\b|\bout of hours\b|\bcrew.*limit\b/i,
-          requiredLibKeys: ['aims', 'tops'],
+          requiredLibKeys: ['crew_log', 'ops_log'],
           conclusionIds: ['DT6_FTL_ROOT_CAUSE_ANALYSIS'],
           onYes: 'DT6-G3', onNo: 'ROUTE_AWAY', allowTopsFallback: true
         },
         {
           id: 'DT6-G3', name: 'EC caused FTL breach', type: 'confirm',
           question: 'Was FTL breach caused by timing of an upstream EC event?',
-          requiredLibKeys: ['aims', 'tops', 'disco'],
+          requiredLibKeys: ['crew_log', 'ops_log', 'disruption_log'],
           conclusionIds: ['DT6_FTL_CAUSED_BY_EC'],
           iccPattern: /\batc\b|\bweather\b|\bthunderstorms?\b|\bctot\b|\bmedical\b|\bsecurity\b/i,
           yesMeans: 'FTL consequence of EC root — apply upstream disruption tree.',
@@ -238,7 +238,7 @@ var DefendAbleTrees = (function () {
           id: 'DT7-G2', name: 'Third-party strike', type: 'entry',
           question: 'Is industrial action by a third party (ATC, airport, handler)?',
           iccPattern: /\bindustrial action|\bstrike\b|\bhandler\b|\batc industrial\b/i,
-          requiredLibKeys: ['tops', 'disco', 'notam'],
+          requiredLibKeys: ['ops_log', 'disruption_log', 'notam'],
           conclusionIds: ['DT7_THIRD_PARTY_STRIKE', 'U7_EC_ESTABLISHED'],
           yesMeans: 'Third-party industrial action — EC candidate.',
           onYes: 'DT7-G3', onNo: 'ROUTE_AWAY'
@@ -246,8 +246,8 @@ var DefendAbleTrees = (function () {
         {
           id: 'DT7-G3', name: 'Systemic impact', type: 'confirm',
           question: 'Did industrial action cause systemic delay beyond this flight?',
-          requiredLibKeys: ['flightstats', 'tops'],
-          secondaryLibKeys: ['disco'],
+          requiredLibKeys: ['flightstats', 'ops_log'],
+          secondaryLibKeys: ['disruption_log'],
           findingTypes: { flightstats: 'FLIGHTSTATS_MULTI_CARRIER_IMPACT' },
           onYes: 'DT7-G4', onNo: 'DT7-G4'
         },
@@ -270,7 +270,7 @@ var DefendAbleTrees = (function () {
           id: 'DT8-G1', name: 'External security event', type: 'entry',
           question: 'Was delay caused by externally imposed security measures?',
           iccPattern: /\bsecurity alert|\bsuspicious|\bhold search|\bpolice\b/i,
-          requiredLibKeys: ['safetynet', 'tops'],
+          requiredLibKeys: ['safety_log', 'ops_log'],
           conclusionIds: ['U7_LIMB2_CONTROL', 'U7_EC_ESTABLISHED'],
           yesMeans: 'Security EC — authority-mandated search.',
           onYes: 'DT8-G2', onNo: 'ROUTE_AWAY'
@@ -278,8 +278,8 @@ var DefendAbleTrees = (function () {
         {
           id: 'DT8-G2', name: 'Police / authority attendance', type: 'confirm',
           question: 'Is police or airport security authority attendance documented?',
-          requiredLibKeys: ['tops', 'safetynet'],
-          findingTypes: { tops: 'POLICE_EXTERNAL_AUTHORITY' },
+          requiredLibKeys: ['ops_log', 'safety_log'],
+          findingTypes: { ops_log: 'POLICE_EXTERNAL_AUTHORITY' },
           onYes: 'DT8-G3', onNo: 'DT8-G3'
         },
         stdMeasures('DT8-G3', 'DT8')
@@ -305,7 +305,7 @@ var DefendAbleTrees = (function () {
           id: 'DT9-G1', name: 'Medical/welfare event identified', type: 'entry',
           question: 'Did a passenger medical or welfare event occur requiring carrier response (commander diversion)?',
           iccPattern: /\bmedical\b|\bcardiac\b|\bwelfare\b/i,
-          requiredLibKeys: ['safetynet', 'tops'],
+          requiredLibKeys: ['safety_log', 'ops_log'],
           onYes: 'DT9-G2', onNo: 'ROUTE_AWAY'
         },
         {
@@ -333,7 +333,7 @@ var DefendAbleTrees = (function () {
         {
           id: 'DT9-G5', name: 'Commander diversion + medical documentation', type: 'confirm',
           question: 'Are commander\'s report, MedLink/ground-medical advice log, and cabin crew incident report documented?',
-          requiredLibKeys: ['safetynet', 'tops'],
+          requiredLibKeys: ['safety_log', 'ops_log'],
           iccPattern: /\bcommander report|\bmedlink|\bcabin crew report|\bdiversion decision\b/i,
           onYes: 'DT9-G6', onNo: 'DT9-G6'
         },
@@ -355,7 +355,7 @@ var DefendAbleTrees = (function () {
           id: 'DT10-G1', name: 'Disruptive passenger identified', type: 'entry',
           question: 'Did disruptive/unruly passenger behaviour cause the delay?',
           iccPattern: /\bdisruptive|\bunruly|\bthreatening behaviour\b/i,
-          requiredLibKeys: ['safetynet', 'tops'],
+          requiredLibKeys: ['safety_log', 'ops_log'],
           onYes: 'DT10-G2', onNo: 'ROUTE_AWAY'
         },
         {
@@ -384,8 +384,8 @@ var DefendAbleTrees = (function () {
         {
           id: 'DT10-G5', name: 'Police / offload', type: 'confirm',
           question: 'Was police attendance and passenger/baggage offload documented?',
-          requiredLibKeys: ['tops', 'safetynet'],
-          findingTypes: { tops: 'POLICE_EXTERNAL_AUTHORITY' },
+          requiredLibKeys: ['ops_log', 'safety_log'],
+          findingTypes: { ops_log: 'POLICE_EXTERNAL_AUTHORITY' },
           iccPattern: /\bpolice|\boffload|\breconciliation\b/i,
           onYes: 'DT10-G6', onNo: 'DT10-G6'
         },
@@ -407,7 +407,7 @@ var DefendAbleTrees = (function () {
           id: 'DT11-G1', name: 'Natural disaster event', type: 'entry',
           question: 'Was disruption caused by natural disaster or government catastrophe response?',
           iccPattern: /\bvolcanic|\bash\b|\bearthquake|\bflood|\bhurricane|\bnatural disaster\b/i,
-          requiredLibKeys: ['notam', 'tops'],
+          requiredLibKeys: ['notam', 'ops_log'],
           conclusionIds: ['U7_EC_ESTABLISHED', 'U7_LIMB1_INHERENCY'],
           yesMeans: 'Natural disaster EC candidate.',
           onYes: 'DT11-G2', onNo: 'ROUTE_AWAY'
@@ -438,7 +438,7 @@ var DefendAbleTrees = (function () {
           id: 'DT12-G1', name: 'ATM / airport system failure', type: 'entry',
           question: 'Was there NATS, Eurocontrol, or airport system outage?',
           iccPattern: /\boutage|\batm system|\bnetwork failure|\bsystem failure\b/i,
-          requiredLibKeys: ['eurocontrol', 'tops', 'notam'],
+          requiredLibKeys: ['eurocontrol', 'ops_log', 'notam'],
           conclusionIds: ['U7_EC_ESTABLISHED'],
           yesMeans: 'Third-party infrastructure failure — EC.',
           onYes: 'DT12-G2', onNo: 'ROUTE_AWAY'
@@ -446,7 +446,7 @@ var DefendAbleTrees = (function () {
         {
           id: 'DT12-G2', name: 'Cross-carrier impact', type: 'confirm',
           question: 'Did outage affect multiple carriers systemically?',
-          requiredLibKeys: ['flightstats', 'tops'],
+          requiredLibKeys: ['flightstats', 'ops_log'],
           findingTypes: { flightstats: 'FLIGHTSTATS_MULTI_CARRIER_IMPACT' },
           onYes: 'DT12-G3', onNo: 'DT12-G3'
         },
@@ -469,15 +469,15 @@ var DefendAbleTrees = (function () {
           id: 'DT13-G1', name: 'Cascade identified', type: 'entry',
           question: 'Is this a cascading rotation / late inbound disruption?',
           iccPattern: /\blate inbound|\bcascade|\bknock-?on|\bprior sector|\brotation delay\b/i,
-          requiredLibKeys: ['tops'],
+          requiredLibKeys: ['ops_log'],
           conclusionIds: ['DT13_CASCADE_ROOT'],
           onYes: 'DT13-G2', onNo: 'ROUTE_AWAY', allowTopsFallback: true
         },
         {
           id: 'DT13-G2', name: 'Full rotation on file', type: 'confirm',
           question: 'Is the full tail line of flying obtained to identify root cause?',
-          requiredLibKeys: ['tops'],
-          findingTypes: { tops: 'TOPS_PRIOR_SECTOR_DELAY' },
+          requiredLibKeys: ['ops_log'],
+          findingTypes: { ops_log: 'OPSREC_PRIOR_SECTOR_DELAY' },
           yesMeans: 'Root cause analysis possible — apply tree for upstream event.',
           unknownMeans: 'Rotation record pending — not an adverse finding.',
           onYes: 'DT13-G3', onNo: 'DT13-G3', onUnknown: 'DT13-G3'
@@ -516,15 +516,15 @@ var DefendAbleTrees = (function () {
           id: 'DT14-G1', name: 'Hidden defect alleged', type: 'entry',
           question: 'Is hidden manufacturing defect argued?',
           iccPattern: /\bhidden defect|\bmanufacturing defect|\bno prior ad\b/i,
-          requiredLibKeys: ['amos', 'tops'],
+          requiredLibKeys: ['maint_log', 'ops_log'],
           onYes: 'DT14-G2', onNo: 'ROUTE_AWAY'
         },
         {
           id: 'DT14-G2', name: 'Limb 1 — unknown failure mode', type: 'confirm',
           question: 'Was failure mode unknown to manufacturer (no prior AD/SB)?',
           authority: 'Matkustaja C-385/23',
-          requiredLibKeys: ['amos'],
-          findingTypes: { amos: 'AMOS_MEL_CATEGORY_A' },
+          requiredLibKeys: ['maint_log'],
+          findingTypes: { maint_log: 'MAINTREC_MEL_CATEGORY_A' },
           conclusionIds: ['DT14_HIDDEN_DEFECT_LIMB1', 'U7_EC_ESTABLISHED'],
           yesMeans: 'Hidden defect Limb 1 supported.',
           onYes: 'DT14-G3', onNo: 'DT14-G3'
@@ -532,7 +532,7 @@ var DefendAbleTrees = (function () {
         {
           id: 'DT14-G3', name: 'OEM AD/SB search', type: 'confirm',
           question: 'Has OEM AD/SB search been completed?',
-          requiredLibKeys: ['amos'],
+          requiredLibKeys: ['maint_log'],
           onYes: 'DT14-G4', onNo: 'DT14-G4'
         },
         stdMeasures('DT14-G4', 'DT14')
@@ -577,7 +577,7 @@ var DefendAbleTrees = (function () {
           id: 'DT16-G1', name: 'Cancellation event', type: 'entry',
           question: 'Was this a cancellation (including short-notice schedule change)?',
           iccPattern: /\bcancell|\bmoved.*earlier\b|\bshort notice\b/i,
-          requiredLibKeys: ['tops', 'disco'],
+          requiredLibKeys: ['ops_log', 'disruption_log'],
           onYes: 'DT16-G2', onNo: 'ROUTE_AWAY'
         },
         {
@@ -605,7 +605,7 @@ var DefendAbleTrees = (function () {
           id: 'DT17-G1', name: 'Government / political restriction', type: 'entry',
           question: 'Was disruption caused by government, conflict, or authority-mandated airspace closure?',
           iccPattern: /\btravel ban|\bairspace closure|\bpolitical|\bgovernment|\bdrone\b|\bcovid\b/i,
-          requiredLibKeys: ['notam', 'tops'],
+          requiredLibKeys: ['notam', 'ops_log'],
           conclusionIds: ['U7_EC_ESTABLISHED', 'U7_LIMB2_CONTROL'],
           yesMeans: 'Government/political EC candidate.',
           onYes: 'DT17-G2', onNo: 'ROUTE_AWAY'
@@ -613,7 +613,7 @@ var DefendAbleTrees = (function () {
         {
           id: 'DT17-G2', name: 'Authority notice', type: 'confirm',
           question: 'Is NOTAM or government/police notice on file?',
-          requiredLibKeys: ['notam', 'tops'],
+          requiredLibKeys: ['notam', 'ops_log'],
           onYes: 'DT17-G3', onNo: 'DT17-G3'
         },
         stdMeasures('DT17-G3', 'DT17')
@@ -633,8 +633,8 @@ var DefendAbleTrees = (function () {
           id: 'DT18-G1', name: 'Positioning flight disruption', type: 'entry',
           question: 'Was operating crew delayed on a positioning sector?',
           iccPattern: /\bpositioning\b/i,
-          requiredLibKeys: ['tops', 'aims'],
-          findingTypes: { tops: 'TOPS_POSITIONING_FLIGHT' },
+          requiredLibKeys: ['ops_log', 'crew_log'],
+          findingTypes: { ops_log: 'OPSREC_POSITIONING_FLIGHT' },
           onYes: 'DT18-G2', onNo: 'ROUTE_AWAY'
         },
         {
@@ -660,7 +660,7 @@ var DefendAbleTrees = (function () {
           id: 'DT19-G1', name: 'Positioning → OOH chain', type: 'entry',
           question: 'Did positioning delay lead to crew out-of-hours?',
           iccPattern: /\bpositioning\b.*\b(out of hours|ooh|ftl)\b|\b(out of hours|ooh|ftl)\b.*\bpositioning\b/i,
-          requiredLibKeys: ['aims', 'tops'],
+          requiredLibKeys: ['crew_log', 'ops_log'],
           onYes: 'DT19-G2', onNo: 'ROUTE_AWAY'
         },
         {
@@ -687,7 +687,7 @@ var DefendAbleTrees = (function () {
           id: 'DT20-G1', name: '18-hour wake rule', type: 'judgment',
           question: 'Was 18-hour wake rule breach caused by EC timing or carrier recovery delay?',
           authority: 'DT-20 — never resolve automatically',
-          requiredLibKeys: ['aims'],
+          requiredLibKeys: ['crew_log'],
           reason: 'Present FDP/rest audit: rest start, replacement required time, 18hr gap, EC vs carrier timing.',
           conditions: [
             'Obtain Crew scheduling system FDP and rest audit before resolving.',

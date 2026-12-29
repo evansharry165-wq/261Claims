@@ -3,18 +3,18 @@ var DefendAbleEvidencePack = (function () {
 
   /* Mirrors module4-evidence-workspace.html LIB + MATRIX — ATC Restrictions first */
   var LIB = {
-    tops: { name: 'Operational delay records — Flight Details & Legislation', system: 'ops_delay_records', tier: 'K' },
-    disco: { name: 'Disruption data system — Disruption Record', system: 'Disruption data system', tier: 'K' },
-    aims: { name: 'Crew scheduling system — Crew Route & FDP', system: 'Crew scheduling system', tier: 'K' },
-    safetynet: { name: 'Safety reporting system — Event Records', system: 'safety_reports', tier: 'K' },
+    ops_log: { name: 'Operational delay records — Flight Details & Legislation', system: 'ops_delay_records', tier: 'K' },
+    disruption_log: { name: 'Disruption data system — Disruption Record', system: 'Disruption data system', tier: 'K' },
+    crew_log: { name: 'Crew scheduling system — Crew Route & FDP', system: 'Crew scheduling system', tier: 'K' },
+    safety_log: { name: 'Safety reporting system — Event Records', system: 'safety_reports', tier: 'K' },
     eurocontrol: { name: 'Eurocontrol — Oplogs, Flight Data & Regulations', system: 'EUROCONTROL', tier: 'K' },
     notam: { name: 'NOTAM Records', system: 'NOTAM', tier: 'K' },
-    connected: { name: 'Flight planning portal — Flight Plans & Scratchpads', system: 'flight_planning_portal', tier: 'S' },
+    flight_portal: { name: 'Flight planning portal — Flight Plans', system: 'flight_planning_portal', tier: 'S' },
     network_out: { name: 'Network Outlook Brief', system: 'Eurocontrol NOP', tier: 'S' },
     lido: { name: 'Flight planning system — Flight Plans & Fuel Figures', system: 'Flight planning system', tier: 'S' },
-    hermes: { name: 'ACARS / aircraft–ops correspondence log', system: 'acars_log', tier: 'S' },
-    max_ops: { name: 'Passenger communications log (SMS / email)', system: 'pax_comms', tier: 'S' },
-    dpm: { name: 'Duty manager operational notes', system: 'duty_manager_notes', tier: 'S' },
+    acars_msgs: { name: 'ACARS / aircraft–ops correspondence log', system: 'acars_log', tier: 'S' },
+    pax_log: { name: 'Passenger communications log (SMS / email)', system: 'pax_comms', tier: 'S' },
+    duty_log: { name: 'Duty manager operational notes', system: 'duty_manager_notes', tier: 'S' },
     internal_email: { name: 'Internal Emails — Operations / Crewing', system: 'Internal mailboxes', tier: 'S' },
     flightradar: { name: 'Flightradar24 — Flight Track', system: 'Flightradar24', tier: 'S' },
     flightstats: { name: 'FlightStats — Airport Delay Data', system: 'FlightStats', tier: 'S' },
@@ -30,7 +30,7 @@ var DefendAbleEvidencePack = (function () {
     weather_briefs: { name: 'Weather Briefs & Phenomena Guides', system: 'Reference', tier: 'W' },
     montreal_conv: { name: 'Montreal Convention — Consequential Loss Evidence', system: 'Internal legal file', tier: 'W' },
     lightning: { name: 'Lightning Maps — Strike Records', system: 'Lightning Maps', tier: 'K' },
-    amos: { name: 'Maintenance records system — Technical Event Record', system: 'AMOS', tier: 'K' },
+    maint_log: { name: 'Maintenance records system — Technical Event Record', system: 'Maintenance records', tier: 'K' },
     wildfire: { name: 'EFFIS — Wildfire Map', system: 'Copernicus EFFIS', tier: 'K' },
     policies: { name: 'Airline Policies & Terms & Conditions', system: 'Reference', tier: 'W' },
     tech_docs: { name: 'Technical Reference Documents', system: 'Reference', tier: 'W' },
@@ -43,114 +43,114 @@ var DefendAbleEvidencePack = (function () {
 
   var MATRIX = {
     'ATC Restrictions': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol', 'notam'],
-      S: ['connected', 'network_out', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'flightstats', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol', 'notam'],
+      S: ['flight_portal', 'network_out', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'flightstats', 'ops_review'],
       W: ['case_studies', 'eurocontrol_w', 'caa_docs', 'ac_ops', 'airport_info']
     },
     'Weather': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol', 'ogimet', 'met_office', 'notam'],
-      S: ['connected', 'network_out', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'flightstats', 'ops_review', 'airport_web'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol', 'ogimet', 'met_office', 'notam'],
+      S: ['flight_portal', 'network_out', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'flightstats', 'ops_review', 'airport_web'],
       W: ['case_studies', 'weather_briefs', 'eurocontrol_w', 'caa_docs', 'ac_ops', 'airport_info', 'montreal_conv']
     },
     'Airport/Runway Closure': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol', 'notam'],
-      S: ['connected', 'network_out', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'flightstats', 'airport_web', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol', 'notam'],
+      S: ['flight_portal', 'network_out', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'flightstats', 'airport_web', 'ops_review'],
       W: ['case_studies', 'caa_docs', 'ac_ops', 'airport_info', 'flight_plan']
     },
     'Airport System Failure': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol'],
-      S: ['connected', 'network_out', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'flightstats', 'airport_web', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol'],
+      S: ['flight_portal', 'network_out', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'flightstats', 'airport_web', 'ops_review'],
       W: ['case_studies', 'caa_docs', 'ac_ops', 'airport_info']
     },
     'Industrial Action': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol', 'notam'],
-      S: ['connected', 'network_out', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'airport_web', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol', 'notam'],
+      S: ['flight_portal', 'network_out', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'airport_web', 'ops_review'],
       W: ['case_studies', 'caa_docs', 'policies', 'eurocontrol_w', 'airport_info']
     },
     'Technical Issues': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'amos'],
-      S: ['connected', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'maint_log'],
+      S: ['flight_portal', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'ops_review'],
       W: ['case_studies', 'tech_docs', 'ac_ops', 'caa_docs', 'witness_cases']
     },
     'Birdstrike': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'amos', 'eurocontrol'],
-      S: ['connected', 'lido', 'hermes', 'dpm', 'internal_email', 'flightradar', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'maint_log', 'eurocontrol'],
+      S: ['flight_portal', 'lido', 'acars_msgs', 'duty_log', 'internal_email', 'flightradar', 'ops_review'],
       W: ['case_studies', 'tech_docs', 'ac_ops', 'caa_docs']
     },
     'Lightning Strike': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'amos', 'ogimet', 'met_office', 'lightning'],
-      S: ['connected', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'maint_log', 'ogimet', 'met_office', 'lightning'],
+      S: ['flight_portal', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'ops_review'],
       W: ['case_studies', 'weather_briefs', 'tech_docs', 'ac_ops', 'caa_docs']
     },
     'Ground Damage': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'amos', 'eurocontrol'],
-      S: ['connected', 'lido', 'hermes', 'max_ops', 'dpm', 'notam', 'internal_email', 'flightradar', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'maint_log', 'eurocontrol'],
+      S: ['flight_portal', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'notam', 'internal_email', 'flightradar', 'ops_review'],
       W: ['case_studies', 'tech_docs', 'ac_ops', 'airport_info', 'caa_docs']
     },
     'Medical Emergency': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol'],
-      S: ['connected', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol'],
+      S: ['flight_portal', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'ops_review'],
       W: ['case_studies', 'caa_docs', 'ac_ops', 'welfare_docs', 'witness_cases']
     },
     'Disruptive Passenger': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol'],
-      S: ['connected', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol'],
+      S: ['flight_portal', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'ops_review'],
       W: ['case_studies', 'policies', 'caa_docs', 'welfare_docs', 'witness_cases']
     },
     'Natural Disaster': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol', 'notam', 'wildfire'],
-      S: ['connected', 'network_out', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol', 'notam', 'wildfire'],
+      S: ['flight_portal', 'network_out', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'ops_review'],
       W: ['case_studies', 'weather_briefs', 'caa_docs', 'ac_ops', 'airport_info']
     },
     'Security Alert': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol', 'notam'],
-      S: ['connected', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'flightradar', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol', 'notam'],
+      S: ['flight_portal', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'flightradar', 'ops_review'],
       W: ['case_studies', 'caa_docs', 'policies', 'ac_ops', 'airport_info']
     },
     'Passenger Welfare': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol'],
-      S: ['connected', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol'],
+      S: ['flight_portal', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'ops_review'],
       W: ['case_studies', 'welfare_docs', 'policies', 'caa_docs', 'witness_cases']
     },
     'Political Unrest': {
-      K: ['tops', 'disco', 'aims', 'safetynet', 'eurocontrol', 'notam'],
-      S: ['connected', 'network_out', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log', 'eurocontrol', 'notam'],
+      S: ['flight_portal', 'network_out', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'ops_review'],
       W: ['case_studies', 'caa_docs', 'policies', 'eurocontrol_w', 'airport_info']
     },
     'Crew Hours / Overnight Delay': {
-      K: ['tops', 'disco', 'aims', 'safetynet'],
-      S: ['connected', 'lido', 'hermes', 'max_ops', 'dpm', 'internal_email', 'ops_review'],
+      K: ['ops_log', 'disruption_log', 'crew_log', 'safety_log'],
+      S: ['flight_portal', 'lido', 'acars_msgs', 'pax_log', 'duty_log', 'internal_email', 'ops_review'],
       W: ['overnight_docs', 'crew_docs', 'caa_docs', 'ac_ops', 'case_studies']
     }
   };
 
   /* Map pack libKey → legacy evidence manager id where established */
   var LIBKEY_TO_LEGACY_ID = {
-    tops: 'TOPS_DELAY_RECORD',
+    ops_log: 'OPSREC_DELAY_RECORD',
     eurocontrol: 'EUROCONTROL_CTOT',
     ogimet: 'METAR_DESTINATION',
     met_office: 'EV_MET_OFFICE',
-    dpm: 'DPM_NOTES',
-    aims: 'AIMS_FDP_RECORD',
-    amos: 'AMOS_DEFECT_LOG',
+    duty_log: 'DUTYMGR_NOTES',
+    crew_log: 'CREWREC_FDP_RECORD',
+    maint_log: 'MAINTREC_DEFECT_LOG',
     flightstats: 'FLIGHTSTATS_CROSSCARRIER',
-    hermes: 'HERMES_ART8_OFFER',
-    max_ops: 'EV_MAX_OPS'
+    acars_msgs: 'CORRESP_ART8_OFFER',
+    pax_log: 'EV_PAXCOMMS'
   };
 
   var LIBKEY_FINDINGS = {
-    tops: [{ type: 'TOPS_DELAY_CODE_81_89', description: 'TOPS delay codes 81-89' }],
-    eurocontrol: [{ type: 'TOPS_CTOT_CONFIRMED', description: 'CTOT/ATFM restriction confirmed' }],
+    ops_log: [{ type: 'OPSREC_DELAY_CODE_81_89', description: 'Ops records delay codes 81-89' }],
+    eurocontrol: [{ type: 'OPSREC_CTOT_CONFIRMED', description: 'CTOT/ATFM restriction confirmed' }],
     flightstats: [{ type: 'FLIGHTSTATS_MULTI_CARRIER_IMPACT', description: 'Cross-carrier systemic delay' }],
-    disco: [{ type: 'EVIDENCE_RECEIVED', description: 'Disruption record confirms ATC narrative' }],
-    aims: [{ type: 'AIMS_FDP_ELEVATED_BEFORE_DISRUPTION', description: 'Crew FDP context' }],
+    disruption_log: [{ type: 'EVIDENCE_RECEIVED', description: 'Disruption record confirms ATC narrative' }],
+    crew_log: [{ type: 'CREWREC_FDP_ELEVATED_BEFORE_DISRUPTION', description: 'Crew FDP context' }],
     notam: [{ type: 'EVIDENCE_RECEIVED', description: 'NOTAM corroborates airspace restriction' }],
-    dpm: [{ type: 'EVIDENCE_RECEIVED', description: 'DPM notes on recovery attempts' }],
+    duty_log: [{ type: 'EVIDENCE_RECEIVED', description: 'Duty manager notes on recovery attempts' }],
     ogimet: [{ type: 'METAR_BELOW_ILS_MINIMA', description: 'Destination METAR below operating minima' }],
     met_office: [{ type: 'EVIDENCE_RECEIVED', description: 'Met Office hazard forecast corroboration' }],
-    flightradar: [{ type: 'TOPS_DIVERSION', description: 'Flight track confirms diversion path' }],
-    amos: [{ type: 'AMOS_NO_PRIOR_DEFECT', description: 'Technical event record on file' }],
-    safetynet: [{ type: 'EVIDENCE_RECEIVED', description: 'Safety reporting system event record' }]
+    flightradar: [{ type: 'OPSREC_DIVERSION', description: 'Flight track confirms diversion path' }],
+    maint_log: [{ type: 'MAINTREC_NO_PRIOR_DEFECT', description: 'Technical event record on file' }],
+    safety_log: [{ type: 'EVIDENCE_RECEIVED', description: 'Safety reporting system event record' }]
   };
 
   var TIER_ORDER = ['K', 'S', 'W'];
@@ -205,8 +205,8 @@ var DefendAbleEvidencePack = (function () {
     var added = [];
     getPackItems(disruptionType).forEach(function (item) {
       var deps = [];
-      if (item.libKey === 'eurocontrol' || item.libKey === 'aims' || item.libKey === 'amos') {
-        deps = ['TOPS_DELAY_RECORD'];
+      if (item.libKey === 'eurocontrol' || item.libKey === 'crew_log' || item.libKey === 'maint_log') {
+        deps = ['OPSREC_DELAY_RECORD'];
       }
       if (!evidenceManager.has(item.evidenceId)) {
         evidenceManager.addEvidence(item.evidenceId, item.name, item.system, deps, []);

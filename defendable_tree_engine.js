@@ -188,7 +188,7 @@ var DefendAbleTreeEngine = (function () {
       answer = constrained ? 'unknown' : (iccHit || evHit ? 'yes' : 'unknown');
     } else if (iccHit || evHit) {
       answer = 'yes';
-    } else if (gate.type === 'entry' && gate.allowTopsFallback && hasCollected(ctx.evidenceManager, 'tops')) {
+    } else if (gate.type === 'entry' && gate.allowTopsFallback && hasCollected(ctx.evidenceManager, 'ops_log')) {
       answer = 'yes';
     } else if (gate.type === 'entry') {
       // Entry not established on the narrative → tree does not apply

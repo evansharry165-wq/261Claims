@@ -2,65 +2,65 @@
 var DefendAbleRegistry = (function () {
 
   var SYSTEM_ALIASES = {
-    TOPS: ['operational delay records system', 'tops', 'delay records'],
-    AIMS: ['crew scheduling system', 'aims'],
-    AMOS: ['maintenance records system', 'amos'],
+    OPSREC: ['operational delay records system', 'ops_log', 'delay records'],
+    CREWREC: ['crew scheduling system', 'crew_log'],
+    MAINTREC: ['maintenance records system', 'maint_log'],
     EUROCONTROL: ['eurocontrol', 'eurocontrol-nm-api', 'atfm'],
     OGIMET: ['ogimet', 'ogimet-api', 'ogimet api'],
-    SAFETYNET: ['safety reporting system', 'safetynet', 'safety reporting'],
-    HERMES: ['correspondence management system', 'hermes', 'max-ops'],
+    SAFETYREP: ['safety reporting system', 'safety_log', 'safety reporting'],
+    CORRESP: ['correspondence management system', 'acars_msgs', 'pax-log'],
     GROUND_HANDLER: ['ground handler', 'ground-handler-records', 'ground handler records'],
     FLIGHTSTATS: ['flightstats', 'flightstats api', 'flightstats-api'],
     OEM: ['oem', 'oem records', 'oem-records'],
-    DPM: ['dpm notes', 'dpm-notes'],
+    DUTYMGR: ['duty manager notes'],
     POLICE: ['police', 'external authority', 'police-log']
   };
 
   var EVIDENCE_CATALOG = {
-    TOPS_DELAY_RECORD: { name: 'TOPS Delay Record', system: 'TOPS', hardDependencies: [] },
-    TOPS_FULL_ROTATION: { name: 'TOPS Full Tail Line of Flying', system: 'TOPS', hardDependencies: ['TOPS_DELAY_RECORD'] },
-    EUROCONTROL_CTOT: { name: 'Eurocontrol CTOT Assignment', system: 'EUROCONTROL', hardDependencies: ['TOPS_DELAY_RECORD'] },
-    TOPS_NEXTDAY_ARRIVAL: { name: 'TOPS Next-Day Arrival', system: 'TOPS', hardDependencies: ['TOPS_DELAY_RECORD'] },
+    OPSREC_DELAY_RECORD: { name: 'Operational delay record', system: 'Ops records', hardDependencies: [] },
+    OPSREC_FULL_ROTATION: { name: 'Ops records — Full Tail Line of Flying', system: 'Ops records', hardDependencies: ['OPSREC_DELAY_RECORD'] },
+    EUROCONTROL_CTOT: { name: 'Eurocontrol CTOT Assignment', system: 'EUROCONTROL', hardDependencies: ['OPSREC_DELAY_RECORD'] },
+    OPSREC_NEXTDAY_ARRIVAL: { name: 'Ops records Next-Day Arrival', system: 'Ops records', hardDependencies: ['OPSREC_DELAY_RECORD'] },
     GROUND_HANDLER_HOTAC: { name: 'Ground Handler HOTAC Records', system: 'Ground handler', hardDependencies: [] },
-    AMOS_BIRDSTRIKE_INSPECTION: { name: 'AMOS Birdstrike Inspection', system: 'AMOS', hardDependencies: [] },
+    MAINTREC_BIRDSTRIKE_INSPECTION: { name: 'Maintenance records Birdstrike Inspection', system: 'Maintenance records', hardDependencies: [] },
     METAR_DESTINATION: { name: 'METAR Destination', system: 'Ogimet API', hardDependencies: [] },
-    AIMS_STANDBY_LOG: { name: 'AIMS Standby Log', system: 'AIMS', hardDependencies: [] },
+    CREWREC_STANDBY_LOG: { name: 'Crew records — Standby Log', system: 'Crew records', hardDependencies: [] },
     OEM_AD_SB_SEARCH: { name: 'OEM AD/SB Search', system: 'OEM records', hardDependencies: [] },
-    AMOS_DEFECT_LOG: { name: 'AMOS Defect Log', system: 'AMOS', hardDependencies: [] },
-    TOPS_POSITIONING_TAIL: { name: 'TOPS Positioning Tail Record', system: 'TOPS', hardDependencies: ['TOPS_DELAY_RECORD'] },
-    AIMS_REST_PERIOD_REPLACEMENT: { name: 'AIMS Rest Period — Replacement Crew', system: 'AIMS', hardDependencies: [] },
+    MAINTREC_DEFECT_LOG: { name: 'Maintenance records Defect Log', system: 'Maintenance records', hardDependencies: [] },
+    OPSREC_POSITIONING_TAIL: { name: 'Ops records Positioning Tail Record', system: 'Ops records', hardDependencies: ['OPSREC_DELAY_RECORD'] },
+    CREWREC_REST_PERIOD_REPLACEMENT: { name: 'Crew records — Rest Period — Replacement Crew', system: 'Crew records', hardDependencies: [] },
     POLICE_ATTENDANCE: { name: 'Police Attendance Record', system: 'External authority', hardDependencies: [] },
     FLIGHTSTATS_CROSSCARRIER: { name: 'FlightStats Cross-Carrier Data', system: 'FlightStats API', hardDependencies: [] },
-    SAFETYNET_MEDICAL: { name: 'SafetyNet Medical Report', system: 'SafetyNet', hardDependencies: [] },
-    HERMES_ART8_OFFER: { name: 'HERMES Art 8 Offer Record', system: 'HERMES', hardDependencies: [] },
-    DPM_NOTES: { name: 'DPM Notes', system: 'DPM Notes', hardDependencies: [] },
-    AIMS_FDP_RECORD: { name: 'Crew scheduling system — Crew Route & FDP', system: 'AIMS', hardDependencies: [] },
-    EV_DISCO: { name: 'Disruption data system — Disruption Record', system: 'Disruption data system', hardDependencies: [] },
-    EV_SAFETYNET: { name: 'Safety reporting system Reports', system: 'SafetyNet', hardDependencies: [] },
+    SAFETYREP_MEDICAL: { name: 'Medical safety report', system: 'Safety reports', hardDependencies: [] },
+    CORRESP_ART8_OFFER: { name: 'Art 8 Offer Record', system: 'Aircraft messages', hardDependencies: [] },
+    DUTYMGR_NOTES: { name: 'Duty manager notes', system: 'Duty manager notes', hardDependencies: [] },
+    CREWREC_FDP_RECORD: { name: 'Crew scheduling system — Crew Route & FDP', system: 'Crew records', hardDependencies: [] },
+    EV_DISRUPT: { name: 'Disruption data system — Disruption Record', system: 'Disruption data system', hardDependencies: [] },
+    EV_SAFETYREP: { name: 'Safety reporting system Reports', system: 'Safety reports', hardDependencies: [] },
     EV_NOTAM: { name: 'NOTAM Records', system: 'NOTAM', hardDependencies: [] },
     EV_MET_OFFICE: { name: 'Met Office — Daily Impact Hazard Forecast', system: 'Met Office', hardDependencies: [] },
     EV_AIRPORT_WEB: { name: 'Airport Statement / Travel Advisory', system: 'Affected airport website', hardDependencies: [] }
   };
 
   var EVIDENCE_ID_ALIASES = [
-    [/delay record|tops delay|operational delay records system delay/i, 'TOPS_DELAY_RECORD'],
-    [/full rotation|tail line of flying|inbound\/rotation/i, 'TOPS_FULL_ROTATION'],
+    [/delay record|ops_log delay|operational delay records system delay/i, 'OPSREC_DELAY_RECORD'],
+    [/full rotation|tail line of flying|inbound\/rotation/i, 'OPSREC_FULL_ROTATION'],
     [/ctot|atfm|eurocontrol/i, 'EUROCONTROL_CTOT'],
-    [/birdstrike.*inspection|birdstrike report|mandatory inspection/i, 'AMOS_BIRDSTRIKE_INSPECTION'],
-    [/standby log|standby crew/i, 'AIMS_STANDBY_LOG'],
+    [/birdstrike.*inspection|birdstrike report|mandatory inspection/i, 'MAINTREC_BIRDSTRIKE_INSPECTION'],
+    [/standby log|standby crew/i, 'CREWREC_STANDBY_LOG'],
     [/ad\/sb|oem ad|failure mode/i, 'OEM_AD_SB_SEARCH'],
     [/metar|taf destination|ogimet/i, 'METAR_DESTINATION'],
     [/hotac|hotel record/i, 'GROUND_HANDLER_HOTAC'],
-    [/art 8|hermes|rerouting offer/i, 'HERMES_ART8_OFFER'],
-    [/dpm notes/i, 'DPM_NOTES'],
-    [/next.?day|ond operation/i, 'TOPS_NEXTDAY_ARRIVAL'],
-    [/fdp record|crew scheduling system fdp/i, 'AIMS_FDP_RECORD'],
-    [/defect log|maintenance history|defect and maintenance/i, 'AMOS_DEFECT_LOG'],
-    [/safety.*report|safetynet|welfare incident/i, 'SAFETYNET_MEDICAL'],
+    [/art 8|acars_msgs|rerouting offer/i, 'CORRESP_ART8_OFFER'],
+    [/duty manager notes/i, 'DUTYMGR_NOTES'],
+    [/next.?day|ond operation/i, 'OPSREC_NEXTDAY_ARRIVAL'],
+    [/fdp record|crew scheduling system fdp/i, 'CREWREC_FDP_RECORD'],
+    [/defect log|maintenance history|defect and maintenance/i, 'MAINTREC_DEFECT_LOG'],
+    [/safety.*report|safety_log|welfare incident/i, 'SAFETYREP_MEDICAL'],
     [/police|external authority/i, 'POLICE_ATTENDANCE'],
     [/flightstats|cross.?carrier/i, 'FLIGHTSTATS_CROSSCARRIER'],
-    [/positioning tail|positioning line/i, 'TOPS_POSITIONING_TAIL'],
-    [/rest period|wake rule|18.hour/i, 'AIMS_REST_PERIOD_REPLACEMENT']
+    [/positioning tail|positioning line/i, 'OPSREC_POSITIONING_TAIL'],
+    [/rest period|wake rule|18.hour/i, 'CREWREC_REST_PERIOD_REPLACEMENT']
   ];
 
   var NODE_CONCLUSIONS = {
@@ -205,34 +205,34 @@ var DefendAbleRegistry = (function () {
 
   var CHAIN_EVIDENCE_TRIGGERS = [
     { pattern: /ctot|atfm|eurocontrol|\batc\b/, evidenceIds: ['EUROCONTROL_CTOT'] },
-    { pattern: /ond|overnight|next day|curfew|following day/, evidenceIds: ['TOPS_NEXTDAY_ARRIVAL', 'GROUND_HANDLER_HOTAC'] },
-    { pattern: /birdstrike|bird strike|ingestion/, evidenceIds: ['AMOS_BIRDSTRIKE_INSPECTION'] },
+    { pattern: /ond|overnight|next day|curfew|following day/, evidenceIds: ['OPSREC_NEXTDAY_ARRIVAL', 'GROUND_HANDLER_HOTAC'] },
+    { pattern: /birdstrike|bird strike|ingestion/, evidenceIds: ['MAINTREC_BIRDSTRIKE_INSPECTION'] },
     { pattern: /weather|thunderstorm|below minima|diversion/, evidenceIds: ['METAR_DESTINATION'] },
-    { pattern: /ftl|out of hours|crew.*limit|standby crew/, evidenceIds: ['AIMS_STANDBY_LOG'] },
-    { pattern: /hidden defect|manufacturing|hydraulic|category a|\bmel\b/, evidenceIds: ['OEM_AD_SB_SEARCH', 'AMOS_DEFECT_LOG'] },
-    { pattern: /positioning/, evidenceIds: ['TOPS_POSITIONING_TAIL'] },
-    { pattern: /cascade|late inbound|rotation|prior sector/, evidenceIds: ['TOPS_FULL_ROTATION'] },
-    { pattern: /18.hour|wake rule|fatigue/, evidenceIds: ['AIMS_REST_PERIOD_REPLACEMENT'] },
+    { pattern: /ftl|out of hours|crew.*limit|standby crew/, evidenceIds: ['CREWREC_STANDBY_LOG'] },
+    { pattern: /hidden defect|manufacturing|hydraulic|category a|\bmel\b/, evidenceIds: ['OEM_AD_SB_SEARCH', 'MAINTREC_DEFECT_LOG'] },
+    { pattern: /positioning/, evidenceIds: ['OPSREC_POSITIONING_TAIL'] },
+    { pattern: /cascade|late inbound|rotation|prior sector/, evidenceIds: ['OPSREC_FULL_ROTATION'] },
+    { pattern: /18.hour|wake rule|fatigue/, evidenceIds: ['CREWREC_REST_PERIOD_REPLACEMENT'] },
     { pattern: /security|police|disruptive|suspicious/, evidenceIds: ['POLICE_ATTENDANCE'] },
     { pattern: /staff shortage|handler strike|baggage handler/, evidenceIds: ['FLIGHTSTATS_CROSSCARRIER'] },
-    { pattern: /medical|cardiac|welfare/, evidenceIds: ['SAFETYNET_MEDICAL'] },
-    { pattern: /cancel|5 hour|art 8/, evidenceIds: ['HERMES_ART8_OFFER'] }
+    { pattern: /medical|cardiac|welfare/, evidenceIds: ['SAFETYREP_MEDICAL'] },
+    { pattern: /cancel|5 hour|art 8/, evidenceIds: ['CORRESP_ART8_OFFER'] }
   ];
 
   var DEMO_EVIDENCE_SCENARIOS = [
     {
       pattern: /ctot|atfm|eurocontrol|network-wide atfm/i,
       collected: [
-        { id: 'TOPS_DELAY_RECORD', findings: [{ type: 'TOPS_DELAY_CODE_81_89', description: 'ATC delay codes 81-89' }] },
-        { id: 'EUROCONTROL_CTOT', findings: [{ type: 'TOPS_CTOT_CONFIRMED', description: 'CTOT restriction confirmed' }] },
+        { id: 'OPSREC_DELAY_RECORD', findings: [{ type: 'OPSREC_DELAY_CODE_81_89', description: 'ATC delay codes 81-89' }] },
+        { id: 'EUROCONTROL_CTOT', findings: [{ type: 'OPSREC_CTOT_CONFIRMED', description: 'CTOT restriction confirmed' }] },
         { id: 'FLIGHTSTATS_CROSSCARRIER', findings: [{ type: 'FLIGHTSTATS_MULTI_CARRIER_IMPACT', description: 'Cross-carrier systemic delay' }] }
       ],
-      missing: ['DPM_NOTES']
+      missing: ['DUTYMGR_NOTES']
     },
     {
       pattern: /thunderstorm|below minima|diversion|valencia/i,
       collected: [
-        { id: 'TOPS_DELAY_RECORD', findings: [{ type: 'TOPS_DIVERSION', description: 'Mandatory diversion recorded' }] },
+        { id: 'OPSREC_DELAY_RECORD', findings: [{ type: 'OPSREC_DIVERSION', description: 'Mandatory diversion recorded' }] },
         { id: 'METAR_DESTINATION', findings: [{ type: 'METAR_BELOW_ILS_MINIMA', description: 'Below ILS minima at destination' }] }
       ],
       missing: ['GROUND_HANDLER_HOTAC']
@@ -240,37 +240,37 @@ var DefendAbleRegistry = (function () {
     {
       pattern: /birdstrike|bird strike|ingestion/i,
       collected: [
-        { id: 'TOPS_DELAY_RECORD', findings: [{ type: 'AMOS_BIRDSTRIKE', description: 'Birdstrike on approach' }] },
-        { id: 'AMOS_BIRDSTRIKE_INSPECTION', findings: [{ type: 'AMOS_NO_PRIOR_DEFECT', description: 'Mandatory inspection completed' }] }
+        { id: 'OPSREC_DELAY_RECORD', findings: [{ type: 'MAINTREC_BIRDSTRIKE', description: 'Birdstrike on approach' }] },
+        { id: 'MAINTREC_BIRDSTRIKE_INSPECTION', findings: [{ type: 'MAINTREC_NO_PRIOR_DEFECT', description: 'Mandatory inspection completed' }] }
       ],
       missing: []
     },
     {
       pattern: /late inbound|cascade|prior rotation|ftl|out of hours/i,
       collected: [
-        { id: 'TOPS_DELAY_RECORD', findings: [{ type: 'TOPS_PRIOR_SECTOR_DELAY', description: 'Prior sector delay in rotation' }] }
+        { id: 'OPSREC_DELAY_RECORD', findings: [{ type: 'OPSREC_PRIOR_SECTOR_DELAY', description: 'Prior sector delay in rotation' }] }
       ],
-      missing: ['TOPS_FULL_ROTATION', 'AIMS_STANDBY_LOG']
+      missing: ['OPSREC_FULL_ROTATION', 'CREWREC_STANDBY_LOG']
     },
     {
       pattern: /hidden defect|hydraulic|category a|manufacturing/i,
       collected: [
-        { id: 'AMOS_DEFECT_LOG', findings: [{ type: 'AMOS_MEL_CATEGORY_A', description: 'Category A — no dispatch' }] }
+        { id: 'MAINTREC_DEFECT_LOG', findings: [{ type: 'MAINTREC_MEL_CATEGORY_A', description: 'Category A — no dispatch' }] }
       ],
       missing: ['OEM_AD_SB_SEARCH']
     },
     {
       pattern: /positioning|wake rule|18.hour|fuel leak/i,
       collected: [
-        { id: 'TOPS_DELAY_RECORD', findings: [{ type: 'TOPS_POSITIONING_FLIGHT', description: 'Positioning disruption' }] },
-        { id: 'TOPS_POSITIONING_TAIL', findings: [{ type: 'AIMS_FDP_ELEVATED_BEFORE_DISRUPTION', description: 'FDP elevated before disruption' }] }
+        { id: 'OPSREC_DELAY_RECORD', findings: [{ type: 'OPSREC_POSITIONING_FLIGHT', description: 'Positioning disruption' }] },
+        { id: 'OPSREC_POSITIONING_TAIL', findings: [{ type: 'CREWREC_FDP_ELEVATED_BEFORE_DISRUPTION', description: 'FDP elevated before disruption' }] }
       ],
-      missing: ['AIMS_REST_PERIOD_REPLACEMENT']
+      missing: ['CREWREC_REST_PERIOD_REPLACEMENT']
     },
     {
       pattern: /security alert|suspicious|police attended/i,
       collected: [
-        { id: 'TOPS_DELAY_RECORD', findings: [{ type: 'POLICE_EXTERNAL_AUTHORITY', description: 'Police mandated search' }] },
+        { id: 'OPSREC_DELAY_RECORD', findings: [{ type: 'POLICE_EXTERNAL_AUTHORITY', description: 'Police mandated search' }] },
         { id: 'POLICE_ATTENDANCE', findings: [{ type: 'POLICE_EXTERNAL_AUTHORITY', description: 'External authority attendance' }] }
       ],
       missing: []
@@ -285,14 +285,14 @@ var DefendAbleRegistry = (function () {
     {
       pattern: /medical|cardiac|welfare incident|passenger welfare|medical emergency/i,
       collected: [
-        { id: 'SAFETYNET_MEDICAL', findings: [{ type: 'SAFETYNET_MEDICAL_REPORT', description: 'Medical/welfare incident report on file' }] }
+        { id: 'SAFETYREP_MEDICAL', findings: [{ type: 'SAFETYREP_MEDICAL_REPORT', description: 'Medical/welfare incident report on file' }] }
       ],
       missing: []
     },
     {
       pattern: /ond|overnight|next day|curfew/i,
       collected: [
-        { id: 'TOPS_NEXTDAY_ARRIVAL', findings: [{ type: 'TOPS_OND', description: 'Next-day arrival recorded' }] }
+        { id: 'OPSREC_NEXTDAY_ARRIVAL', findings: [{ type: 'OPSREC_OND', description: 'Next-day arrival recorded' }] }
       ],
       missing: ['GROUND_HANDLER_HOTAC']
     }
@@ -328,13 +328,13 @@ var DefendAbleRegistry = (function () {
       if (DEMO_EVIDENCE_SCENARIOS[i].pattern.test(t)) return DEMO_EVIDENCE_SCENARIOS[i];
     }
     return {
-      collected: [{ id: 'TOPS_DELAY_RECORD', findings: [{ type: 'TOPS_DELAY_CODE_81_89', description: 'Operational delay record' }] }],
+      collected: [{ id: 'OPSREC_DELAY_RECORD', findings: [{ type: 'OPSREC_DELAY_CODE_81_89', description: 'Operational delay record' }] }],
       missing: []
     };
   }
 
   function seedEvidenceIdsFromChain(chain) {
-    var ids = ['TOPS_DELAY_RECORD'];
+    var ids = ['OPSREC_DELAY_RECORD'];
     (chain || []).forEach(function (ev) {
       var desc = norm(ev.description);
       CHAIN_EVIDENCE_TRIGGERS.forEach(function (tr) {

@@ -1,7 +1,7 @@
 /**
  * DefendAble — Demo Data Bank: 'A Week in Aviation' 13-19 Jul 2026.
  * Source of truth: DefendAble_Data_Bank_Week_in_Aviation.xlsx (repo root) — rows JUMBLED as ICC files arrive.
- * Regenerate: python3 tools/emit_databank.py. All data fictional.
+ * All data fictional.
  */
 var DefendAbleDataBank = (function(){
 'use strict';
